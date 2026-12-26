@@ -14,8 +14,9 @@ The campaign is designed for a party starting at 1st level, built on the 5e SRD 
 | [campaign/act1-encounter-forbidden-string.md](campaign/act1-encounter-forbidden-string.md) | Act 1 encounter option (1st to 2nd level): navigating underground Necromancer intrigue and leaking Void-Knot runoff beneath the bathhouse cisterns. |
 | [campaign/act1-encounter-divided-glass.md](campaign/act1-encounter-divided-glass.md) | Act 1 encounter option (1st to 2nd level): solving Anaxagoras's Owl-Loft optical puzzle and stopping a clerk from selling a student roster to Ares agents. |
 | [handouts/](handouts/) | Printable player handouts and spell-card PDFs generated from the compendium. |
+| [util/map_gen.py](util/map_gen.py) | Modular SVG battle-map layout and primitive library that generates the Act 1 encounter maps in `campaign/`. |
 | [util/spell_cards.py](util/spell_cards.py) | Converts compendium spells into duplex 4 × 6-inch cards; see [util/SPELL-CARDS.md](util/SPELL-CARDS.md). |
-| [test/](test/) | Tests for the spell-card converter. |
+| [test/](test/) | Unit and layout tests for map generation and the spell-card converter. |
 | [requirements.txt](requirements.txt) | Python dependencies for the converter. |
 
 The guide and compendium contain GM-only material, including spoilers about the Master Void-Knot. Give players handouts rather than the source documents.
@@ -29,6 +30,7 @@ the wizard class has been nerfed significantly within the campaign region, restr
 wizards to only one school of magic.  Discovering how to unlock other magical schools is the overall path that players move through in the campaign.
 - **School secrets:** each Lyceum school guards one signature spell. A wizard gains their school's secret automatically once they have spell slots of its level.
 - **Apprentice cantrips and teaching foci:** each school has its own cantrip list. Students below the level needed for their school's secret use an instructor-charged teaching focus to practise it.
+- **School colors and mana:** each school's mana has a distinct perceived color (silver, sky blue, crimson, hunter green, gold, fuchsia, aubergine, and outlawed pitch-black Necromancy), worn as a colored sash by students and dyed into the tunics of masters.
 - **Bridge spells:** the Néas Scholís bridge spells, and the universal bridge *Unpick the Void-Knot*, allow casting across schools.
 - **Psychic damage** can at most knock a character unconscious. HP lost to psychic damage recovers at 1 HP per turn.
 
@@ -48,6 +50,19 @@ conda run -n base python util/spell_cards.py --all --cipher greek -o handouts/sp
 `--cipher rot13` is the default. `--cipher greek` transliterates hidden text into phonetic Greek letters. Print the PDFs double-sided, flipping on the long edge, at actual size.
 
 See [util/SPELL-CARDS.md](util/SPELL-CARDS.md) for GM-only markers, cipher details, and printing notes.
+
+## Encounter maps
+
+Generate or update the DM overview SVGs (in `campaign/`) or player-safe, multi-page US Letter battlemap PDFs scaled for miniatures (default `24 mm` per 5-ft square, written to `handouts/`):
+
+```sh
+conda run -n base python util/map_gen.py --list
+conda run -n base python util/map_gen.py --all
+conda run -n base python util/map_gen.py --all --miniatures
+conda run -n base python util/map_gen.py --map forbidden-string --scale-mm 25.4 -o handouts/cistern-1in.pdf
+```
+
+Print miniature PDFs at **Actual Size / 100%** (do not "fit to page"). Each sheet keeps a `1/4"` (`6.35 mm`) safe border with `1.2 mm` bleed and corner join marks inside any `1/8"` unprintable edge so adjacent sheets trim and align without losing map lines.
 
 ## Tests
 

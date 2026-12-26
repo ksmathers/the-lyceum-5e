@@ -44,20 +44,27 @@ An instructor lends an apprentice a magical teaching focus keyed to that student
 * **Casting:** While holding the focus, its student can expend 1 charge to cast the signature spell at its lowest level without expending a spell slot, even if the student cannot yet cast spells of that level. The student uses their own spell save DC and spell attack bonus. The spell's normal casting time, components, concentration, and other requirements still apply, and a ritual casting also expends a charge.  The focus must also be held and have at least one spell charge to cast any other spells within the same school.  Casting across schools is only possible if the caster has the bridge spell or the universal bridge spell, [*Unpick the Void-Knot*](#unpick-the-void-knot), memorized.
 * **Limits:** The focus does not grant knowledge of another school's secret, change the spell's school, or bypass a Geas. It does not expend a charge for the student's ordinary cantrips or 1st-level spells. Once the student can cast the signature spell with their own spell slots, they no longer need the focus to practice the secret.
 
-Each school gives the focus a form suited to its craft:
+Each school gives the focus a form suited to its craft, paired with the school's recognized color:
 
-| School | Teaching focus | Signature spell |
-| :--- | :--- | :--- |
-| Abjuration | A lead plumb-bob marked with a tiny geometric knot | [*Tie Void-Knot*](#tie-void-knot) |
-| Divination | A polished hand mirror with a spiral scratched on its back | [*Backward Echo*](#backward-echo) |
-| Evocation | A bronze whistle etched with fragments of an unspoken name | [*True Name of Force*](#true-name-of-force) |
-| Transmutation | A bronze tuning fork inscribed with changing alchemical marks | [*False Memory of Matter*](#false-memory-of-matter) |
-| Conjuration | An iron stylus bearing a broker's sigil | [*Seal of the Blood-Debt*](#seal-of-the-blood-debt) |
-| Enchantment | A paired set of finger-rings that pulse in a steady rhythm | [*Second Heartbeat*](#second-heartbeat) |
-| Illusion | A glass bead set in a squid-ink-darkened frame | [*Observer's Eye*](#observers-eye) |
-| Necromancy | A short gut harp-string wound around a grave-soil-stained spindle | [*Pluck the Hollow Thread*](#pluck-the-hollow-thread) |
+| School | Mana & sash color | Teaching focus | Signature spell |
+| :--- | :--- | :--- | :--- |
+| Abjuration | Silver | A lead plumb-bob marked with a tiny geometric knot | [*Tie Void-Knot*](#tie-void-knot) |
+| Divination | Sky Blue | A polished hand mirror with a spiral scratched on its back | [*Backward Echo*](#backward-echo) |
+| Evocation | Crimson | A bronze whistle etched with fragments of an unspoken name | [*True Name of Force*](#true-name-of-force) |
+| Transmutation | Hunter Green | A bronze tuning fork inscribed with changing alchemical marks | [*False Memory of Matter*](#false-memory-of-matter) |
+| Conjuration | Gold | An iron stylus bearing a broker's sigil | [*Seal of the Blood-Debt*](#seal-of-the-blood-debt) |
+| Enchantment | Fuchsia | A paired set of finger-rings that pulse in a steady rhythm | [*Second Heartbeat*](#second-heartbeat) |
+| Illusion | Aubergine | A glass bead set in a squid-ink-darkened frame | [*Observer's Eye*](#observers-eye) |
+| Necromancy | Pitch Black *(outlawed)* | A short gut harp-string wound around a grave-soil-stained spindle | [*Pluck the Hollow Thread*](#pluck-the-hollow-thread) |
 
 An Illusion apprentice can already cast their 1st-level signature spell with a spell slot, so their focus is an aid rather than a prerequisite. Necromantic foci are made and replenished in secret. These stored castings are powerful for 1st-level students, particularly the Abjurer's 3rd-level spell; charges are intended to be scarce once students lose access to their instructors.
+
+### School Colors, Dress, and Mana
+Within the region enclosed by the **Master Void-Knot**, magic is visibly color-coded by the channel through which it flows. Most onlookers perceive a brief shimmer or current of colored mana when a wizard casts a spell or invokes a teaching focus, and *detect magic* reveals these hues clearly: **silver** for Abjuration, **sky blue** for Divination, **crimson** for Evocation, **hunter green** for Transmutation, **gold** for Conjuration, **fuchsia** for Enchantment, and **aubergine** for Illusion.
+
+The Lyceum mirrors these natural mana hues in its dress. All apprentices and journeymen wear a woven sash or belt dyed in their home school's color over an undyed tunic, while masters wear full tunics dyed in the color of their school. Because Necromancy is outlawed, no student wears a black sash and no master wears a black tunic openly; secret necromancers wear the sash of a cover school. However, when a necromancer casts a Necromancy spell, the mana that flows into the working is **pitch black**, making open casting an immediate betrayal of their craft.
+
+When a caster weaves a **Néas Scholís Bridge**, the mana braids both paired colors together (such as hunter green and aubergine in [*Waking Forgetting*](#waking-forgetting), or silver and crimson in [*The Breath and the Bottle*](#the-breath-and-the-bottle)), whereas [*Unpick the Void-Knot*](#unpick-the-void-knot) releases a clear, colorless pulse belonging to none of the eight schools.
 
 ### Néas Scholís Bridge Spells
 Bridge spells belong to **two schools simultaneously**. When a rule, ward, or feature checks a Bridge spell's school, it counts as both schools.
@@ -167,7 +174,7 @@ Because the illusion exists only inside the victims' minds, creatures not target
 * **Duration:** Instantaneous or Concentration, up to 1 minute (see below)
 * **Classes:** Wizard (Outlawed School of Necromancy)
 
-You reach into the unseen wake of mortality and pluck the frayed spiritual tether that binds—or recently bound—a soul to flesh. Choose one of the following effects within range:
+You reach into the unseen wake of mortality, drawing pitch-black mana along the frayed spiritual tether that binds—or recently bound—a soul to flesh. Choose one of the following effects within range:
 
 * **Siphon the Living Tether (Instantaneous):** Target one creature you can see that is missing any of its hit points. The target must make a Constitution saving throw. It takes 3d8 necrotic damage on a failed save, or half as much damage on a successful one. You or one creature of your choice within 15 feet of you regains hit points equal to half the necrotic damage dealt.
 * **Puppet the Frayed Cord (Concentration, up to 1 minute):** Target one Medium or Small corpse within range that died within the past 24 hours. You pluck its lingering thread, causing the body to lurch upright as a **Zombie** under your control (using the *Monster Manual* stat block, without Undead Fortitude). On each of your turns, you can use a bonus action to mentally command it. When the spell ends, the thread snaps and the corpse cannot be animated by this spell again.
@@ -203,7 +210,7 @@ Nothing crosses planar boundaries for free. Tracing an extraplanar broker's sigi
 * **Duration:** Concentration, up to 1 hour
 * **Classes:** Wizard (School of Enchantment)
 
-After observing a humanoid or beast within range for at least a moment, you match the cadence of your voice and subtle finger-movements to the hidden rhythmic pulse behind its thoughts. Because the spell is woven into natural speech and posture, onlookers do not perceive you to be casting a spell unless they succeed on a Wisdom (Insight) or Intelligence (Arcana) check against your spell save DC.
+After observing a humanoid or beast within range for at least a moment, you match the cadence of your voice and subtle finger-movements to the hidden rhythmic pulse behind its thoughts. Because the spell is woven into natural speech and posture—veiling the usual fuchsia shimmer of Enchantment—onlookers do not perceive you to be casting a spell unless they succeed on a Wisdom (Insight) or Intelligence (Arcana) check against your spell save DC.
 
 The target must make a Wisdom saving throw. On a failed save, you slip a quiet thought past its mental defenses: the target regards you as a reasonable confidant (as if charmed, though it does not realize magic was used when the spell ends) and follows one concise, plausible course of action of two sentences or fewer that does not appear obviously self-destructive (such as waving your party past a tax barrier, misplacing a prison key, or forgetting to report a traveler). Any harm dealt to the target by you or your companions immediately breaks the spell.
 
@@ -222,8 +229,8 @@ The target must make a Wisdom saving throw. On a failed save, you slip a quiet t
 
 Knowing that arcane energy cannot be destroyed—only folded out of reach—you catch active magic and cinch it into an extradimensional knot.
 
-* **Catch Spell (Reaction):** Attempt to fold an incoming spell of 3rd level or lower, causing it to fail and vanish harmlessly into a shimmering geometric knot hovering near your hand. If the spell is of 4th level or higher, make an ability check using your spellcasting ability (DC = 10 + the spell's level); on a success, the spell is knotted and suppressed. **Backlash Without the Secret:** An uninitiated caster who attempts to mimic this folding without knowing *Tie Void-Knot* automatically fails and takes 1d10 force damage per level of the triggering spell as raw energy blasts outward.
-* **Bury the Knot (10 Minutes, Touch):** Whenever you successfully knot a spell—or when you cast this spell over 10 minutes to drain an active magical effect of 3rd level or lower—you must either let the knot dissipate safely over a short rest or anchor it into a carved boundary stone or lead vessel. A single stone can safely hold up to 6 spell levels of knotted magic. **Overstuffed Runoff:** If a boundary stone is stuffed beyond its capacity or cracked, it leaks toxic arcane runoff in a 60-foot radius, tainting water and causing creatures that die in the area to rise 1d4 hours later as spell-burned **Wights** or **Zombies** until the knot is unpicked.
+* **Catch Spell (Reaction):** Attempt to fold an incoming spell of 3rd level or lower, causing it to fail and vanish harmlessly into a shimmering silver geometric knot hovering near your hand. If the spell is of 4th level or higher, make an ability check using your spellcasting ability (DC = 10 + the spell's level); on a success, the spell is knotted and suppressed. **Backlash Without the Secret:** An uninitiated caster who attempts to mimic this folding without knowing *Tie Void-Knot* automatically fails and takes 1d10 force damage per level of the triggering spell as raw energy blasts outward.
+* **Bury the Knot (10 Minutes, Touch):** Whenever you successfully knot a spell—or when you cast this spell over 10 minutes to drain an active magical effect of 3rd level or lower—you must either let the knot dissipate safely over a short rest or anchor it into a carved boundary stone or lead vessel. A single stone can safely hold up to 6 spell levels of knotted magic. **Overstuffed Runoff:** If a boundary stone is stuffed beyond its capacity or cracked, it leaks tarnished silver-black arcane runoff in a 60-foot radius, tainting water and causing creatures that die in the area to rise 1d4 hours later as spell-burned **Wights** or **Zombies** until the knot is unpicked.
 
 ***At Higher Levels.*** When you cast this spell using a spell slot of 4th level or higher, the interrupted spell is automatically knotted if its level is less than or equal to the level of the spell slot you used, and a warded stone's safe capacity increases by 3 spell levels per slot level above 3rd.
 
@@ -430,6 +437,6 @@ As shields clash rhythmically against spear-shafts, the primary caster brands as
 Anchored beneath the Council chamber of the Lyceum and pinned down by boundary stones across its eighteen-hundred-acre land grant, this mythic Abjuration fractures ambient magic throughout the region into eight walled channels:
 
 * **The Eight Doors:** Within the enclosed region, any spell of 1st level or higher cast without using either one of the Lyceum's eight guarded school secrets *or* an older folk Bridge encounters invisible geometric resistance, requiring a DC 15 spellcasting ability check or sputtering into harmless sparks ("charlatan's smoke").
-* **Warden's Panopticon:** Within the Lyceum's walls, the Inner Council can sense the school and rough tower-quadrant of any spell of 3rd level or higher cast without Council sanction, and Necromancy spells automatically leave faint spectral residue visible to *detect magic* for 24 hours.
+* **Warden's Panopticon:** Within the Lyceum's walls, the Inner Council can sense the school and rough tower-quadrant of any spell of 3rd level or higher cast without Council sanction, and Necromancy spells automatically leave faint pitch-black residue visible to *detect magic* for 24 hours.
 * **Runoff at the Seams:** Because magical tension cannot be destroyed, excess spell energy suppressed across the estate slowly drains outward to the boundary stones at the edges of the land grant (such as the southern ditches bordering the Black Fen), requiring periodic maintenance by Abjurers—or threatening catastrophic release if the outer stones crack while the central knot remains taut.
 * **Unmaking the Enclosure:** Destroying the central chamber by brute force while the eight channels remain under tension risks a devastating arcane backlash across the Lyceum's pastures. Only by bringing all four Néas Scholís Bridges to the heart of the knot can casters unbraid the eight channels peacefully, returning magic to the open commons.

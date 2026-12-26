@@ -11,6 +11,8 @@ Before his death, Anaxagoras concealed his most heretical physical proof—the *
 * **Featured Disciples:** **Ianthe** (halfling, Enchantment, 2nd level), **Orestes "Lamp" son of Kallias** (human, Evocation, 2nd level), and a cameo by **Durnas Ironcord** (dwarf, Abjuration, 3rd level).
 * **Advancement:** Characters begin at **1st level** and reach **2nd level** upon securing the Owl-Loft cache and thwarting the postern handoff.
 
+![DM Map 3: Western Roof-Walk & The Owl-Loft](./act1-map-divided-glass.svg)
+
 ---
 
 ## Hook: Overheard at the Refectory Wine-Jars
@@ -34,7 +36,7 @@ Read or paraphrase:
 To reach the abandoned Owl-Loft before moonrise, the party needs two things from the evening gathering in the **Colonnade of the Seven Sundials**: the **brass roof-latch key** on Clerk Euphranor's belt (or another route onto the tiles) and safe passage past **Durnas Ironcord**, who has been assigned by Master Kleandros to inspect the western wall-wards before curfew.
 
 ### 1. Delaying or Lifting from Clerk Euphranor
-**Euphranor** (human Conjuration clerk, **Insight +2, Perception +1**) is drinking resinated wine with two sycophantic scribes while checking a wax tablet folded inside his sash.
+**Euphranor** (human Conjuration clerk, **Insight +2, Perception +1**) is drinking resinated wine with two sycophantic scribes while checking a wax tablet folded inside his gold Conjurer's sash.
 
 * **Pickpocketing / Sleight of Hand:** Distracting Euphranor with an academic argument, an *Unseen Servant* spilling wine, *Minor Illusion*, *Charm Person*, or Ianthe's banter grants **advantage on a DC 12 Dexterity (Sleight of Hand)** check to lift either the **brass roof-key** or his **wax tablet** (which lists only seven of the twelve disciples so far—missing the PCs' names unless they fail badly and tip their hand!).
 * **Blackmail / Social Leverage (DC 13 Charisma [Intimidation] or [Deception]):** Confronting Euphranor quietly with knowledge of his treasonous deal with Ares priests makes him turn chalk-white; on a success, he drops the brass key in a flowerpot and claims sudden illness—though his Ares contacts at the postern stair in **Scene 4** will still arrive at moonrise expecting their goods!
@@ -79,7 +81,7 @@ Looking out the open cupola windows under the rising moon (**DC 10 Wisdom [Perce
 2. **South (The Southern Drainage Ditches & Black Fen):** Low mist and faint sickly marsh-lights border the estate → align the **Inked Mirror** here.
 3. **West / Northwest (The Upper Pastures / High Fold Hills):** High shepherd watch-fires twinkle above the tilled fields → align the **Silvered Mirror** here.
 
-* **Adding Light:** Once all three mirrors point outward rather than inward at the Lyceum's central towers, shining any steady light through the central divided lens (*Light*, *Dancing Lights*, a hooded lantern, or catching the rising moonbeam) projects **two overlapping triangles of gold and violet light** onto the floorstone—causing the stone plinth to soften momentarily like clay ([*Waking Forgetting*](./compendium-of-magic.md#waking-forgetting)) so its hidden drawer slides smoothly open!
+* **Adding Light:** Once all three mirrors point outward rather than inward at the Lyceum's central towers, shining any steady light through the central divided lens (*Light*, *Dancing Lights*, a hooded lantern, or catching the rising moonbeam) projects **two overlapping triangles of hunter-green and aubergine light** onto the floorstone—causing the stone plinth to soften momentarily like clay ([*Waking Forgetting*](./compendium-of-magic.md#waking-forgetting)) so its hidden drawer slides smoothly open!
 * **Forcing the Plinth:** Prying the limestone drawer open with iron bars without solving the mirrors requires a **DC 16 Strength (Athletics)** check, makes loud scraping noise that forfeits surprise in **Scene 4**, and cracks one glass lens (reducing the apparatus's value, though the papers survive).
 
 ### Contents of the Plinth & Exile Chest

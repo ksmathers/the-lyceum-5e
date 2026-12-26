@@ -2,20 +2,20 @@
 
 *A player handout for the Lyceum campaign*
 
-Twelve students sat on the benches of the Néas Scholís when Anaxagoras drank the hemlock: you and your companions, and the eight fellow disciples described below. All are apprentices. None has yet earned a journeyman's robe, a vote in a school's chapter house, or a master willing to speak for them.
+Twelve students sat on the benches of the Néas Scholís when Anaxagoras drank the hemlock: you and your companions, and the eight fellow disciples described below. All are apprentices wearing the colored sashes of their schools. None has yet earned a master's dyed tunic, a journeyman's vote in a school's chapter house, or a patron willing to speak for them.
 
 Most Lyceum students are human, but only about half of the Néas Scholís are. The schools reward family and patronage, and many students who had neither, from the estate villages or from beyond the Lyceum's walls, found that Anaxagoras cared only about the quality of their work. The masters have noticed. Some call the Néas Scholís "a school for those who did not belong."
 
-| Disciple | Ancestry | School | Standing |
+| Disciple | Ancestry | School (Sash) | Standing |
 | :--- | :--- | :--- | :--- |
-| Phaedra of Megara | Human | Divination | Senior apprentice |
-| Lysandros of Chalcedon | Human | Conjuration | Senior apprentice |
-| Durnas Ironcord | Dwarf | Abjuration | Apprentice |
-| Melantha Smith's-Daughter | Half-orc | Transmutation | Apprentice |
-| Ianthe | Halfling | Enchantment | Junior apprentice |
-| Orestes son of Kallias | Human | Evocation | Junior apprentice |
-| Kallidromos "Kal" Tinderwhistle | Gnome | Illusion | First-year |
-| Aithra of the Fen | Human | Transmutation | First-year |
+| Phaedra of Megara | Human | Divination (Sky Blue) | Senior apprentice |
+| Lysandros of Chalcedon | Human | Conjuration (Gold) | Senior apprentice |
+| Durnas Ironcord | Dwarf | Abjuration (Silver) | Apprentice |
+| Melantha Smith's-Daughter | Half-orc | Transmutation (Hunter Green) | Apprentice |
+| Ianthe | Halfling | Enchantment (Fuchsia) | Junior apprentice |
+| Orestes son of Kallias | Human | Evocation (Crimson) | Junior apprentice |
+| Kallidromos "Kalli" Tinderwhistle | Halfling | Illusion (Aubergine) | First-year |
+| Aithra of the Fen | Human | Transmutation (Hunter Green) | First-year |
 
 ## Phaedra of Megara
 
@@ -39,7 +39,7 @@ Durnas is blunt, methodical, and difficult to hurry. He comes from a family of T
 
 *Half-orc, Transmutation, apprentice*
 
-Melantha's father is a tenant blacksmith in the estate villages, and her mother came from beyond the Thracian border. She won her place at the Lyceum when a visiting Transmuter saw her temper bronze by humming at it. She is quiet, patient, and practical, with little use for theory that cannot be put to work. With Kal, she helped Anaxagoras demonstrate that Transmutation and Illusion could be combined.
+Melantha's father is a tenant blacksmith in the estate villages, and her mother came from beyond the Thracian border. She won her place at the Lyceum when a visiting Transmuter saw her temper bronze by humming at it. She is quiet, patient, and practical, with little use for theory that cannot be put to work. With Kalli, she helped Anaxagoras demonstrate that Transmutation and Illusion could be combined.
 
 ## Ianthe
 
@@ -53,11 +53,11 @@ Ianthe is sharp-tongued, theatrical, and charming when she wants to be. She come
 
 Orestes is the youngest son of a Byzantine hoplite family, and his older brothers serve in Pausanius's ranks. He is nicknamed "Lamp" for his quick temper and his fondness for *fire bolt*. He loved Anaxagoras like a second father and has not hidden his anger at the Council.
 
-## Kallidromos "Kal" Tinderwhistle
+## Kallidromos "Kalli" Tinderwhistle
 
-*Gnome, Illusion, first-year*
+*Halfling, Illusion, first-year*
 
-The newest disciple, admitted only last season, Kal is cheerful, curious, and unable to leave a mystery alone. He was Anaxagoras's partner in the famous demonstration of Transmutation and Illusion working together. He casts his school's secret, *Observer's Eye*, far more often than his instructors would like. He is easy to like and hard to stay angry with.
+The newest disciple, admitted only last season, Kalli is cheerful, curious, and unable to leave a mystery alone. She was Anaxagoras's partner in the famous demonstration of Transmutation and Illusion working together. She casts her school's secret, *Observer's Eye*, far more often than her instructors would like. She is easy to like and hard to stay angry with.
 
 ## Aithra of the Fen
 

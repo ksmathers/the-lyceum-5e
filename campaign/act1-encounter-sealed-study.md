@@ -8,8 +8,10 @@ Set during the tense week between Anaxagoras's execution by hemlock and Master K
 Hours after Anaxagoras dies, Abjuration wardens seal his upper-tower study with chalk and lead. At dawn, a circle of Divination masters will enter the room to cast a 6th-level [*Backward Echo*](./compendium-of-magic.md#backward-echo) (*Forensic Trace*) over everything he touched in the past seven days. Unless Anaxagoras's followers break in tonight and recover his proscribed notebooks, his **Storm Knot**, and his **walking staff**, the Diviners' trace will expose **Theano of the High Fold**, the rural hedge-wizard network, and every student who practiced cross-school magic in secret.
 
 * **Tone & Pillars:** Academic espionage, magical forensics, multi-school ward puzzles, and one sharp clash with awakened calibration constructs.
-* **Featured Disciples:** **Phaedra of Megara** (Divination, 4th level), **Kallidromos "Kal" Tinderwhistle** (Illusion, 1st level), and **Lysandros of Chalcedon** (Conjuration, 4th level).
+* **Featured Disciples:** **Phaedra of Megara** (Divination, 4th level), **Kallidromos "Kalli" Tinderwhistle** (halfling, Illusion, 1st level), and **Lysandros of Chalcedon** (Conjuration, 4th level).
 * **Advancement:** Characters begin at **1st level** and reach **2nd level** upon completing the heist and securing Anaxagoras's legacy before dawn.
+
+![DM Map 1: The Sealed Study & Gnomon Tower](./act1-map-sealed-study.svg)
 
 > **DM Note — Teaching Focus Conservation:** Under the [Apprentice's Teaching Foci](./compendium-of-magic.md#apprentices-teaching-foci) rules, a 1st-level student must keep **at least 1 charge** in their focus to cast ordinary spells of their home school, and sympathetic instructors are suddenly scarce. Remind players of this tension whenever they consider spending a focus charge for a 2nd- or 3rd-level signature effect.
 
@@ -17,17 +19,17 @@ Hours after Anaxagoras dies, Abjuration wardens seal his upper-tower study with 
 
 ## Hook: Phaedra's Warning
 
-Shortly after curfew bells clear the lecture courts, **Phaedra of Megara** and **Kal Tinderwhistle** slip into the dormitory alcove where the PCs have gathered. Phaedra's wax tablet trembles in her hands; dark circles ring her eyes.
+Shortly after curfew bells clear the lecture courts, **Phaedra of Megara** and **Kalli Tinderwhistle** slip into the dormitory alcove where the PCs have gathered. Phaedra's wax tablet trembles in her hands; dark circles ring her eyes.
 
 Read or paraphrase:
 
 > Phaedra closes the shutter and presses a finger to her lips. "Kleandros's wardens have already chalked Anaxagoras's study door on the third gallery of the Gnomon Tower," she whispers. "They didn't empty the room—they sealed it intact so the Divination chapter can run a *Forensic Trace* at first light. Anything he held in the last seven days that isn't shielded behind lead or a *Void-Knot* will show them faces, roads, and names."
 >
-> Beside her, Kal holds up a lump of hearth-ash wrapped in linen. "Before the trial, Master Anaxagoras told me that if the Council ever took his keys, we were to 'warm the clay lamp that forgot it was brick' and take his ash-wood walking staff before the mirrors looked at it. If we wait until morning, the Diviners will have everything."
+> Beside her, Kalli holds up a lump of hearth-ash wrapped in linen. "Before the trial, Master Anaxagoras told me that if the Council ever took his keys, we were to 'warm the clay lamp that forgot it was brick' and take his ash-wood walking staff before the mirrors looked at it. If we wait until morning, the Diviners will have everything."
 
-### What Phaedra and Kal Can Offer
+### What Phaedra and Kalli Can Offer
 * **Why Phaedra Won't Enter:** As a senior Divination apprentice, Phaedra's schedule is watched closely by her chapter master; if she is caught near the Gnomon Tower, the audit begins immediately. However, she sketches the corridor layout and warns the party that a **night-scribe of Divination** sits at the gallery desk downstairs, keeping a water-clock log.
-* **Kal's Role:** Kal eagerly volunteers to act as lookout at the base of the stair—expending a 1st-level slot on [*Observer's Eye*](./compendium-of-magic.md#observers-eye) to cover the party's retreat if things go loud—or can accompany a short-handed group if needed.
+* **Kalli's Role:** Kalli eagerly volunteers to act as lookout at the base of the stair—expending a 1st-level slot on [*Observer's Eye*](./compendium-of-magic.md#observers-eye) to cover the party's retreat if things go loud—or can accompany a short-handed group if needed.
 
 ---
 
@@ -39,7 +41,7 @@ To reach the third gallery of the Gnomon Tower after curfew, the party must cros
 Under the unlit colonnade, the PCs cross paths with **Lysandros of Chalcedon** (Conjuration, 4th level), ostensibly returning late from the scriptorium with an oil lantern.
 
 * **The Exchange:** Lysandros immediately guesses where four Néas Scholís apprentices are heading after hours. He neither raises an alarm nor offers help for free. Instead, he lowers his lantern and offers a "fair exchange":
-  * He knows the password to the **scullery dumbwaiter shaft** (*"Brass balances lead"*), which bypasses the lower stair landing—*if* the party promises to bring him Anaxagoras's personal account-ledger of Conjuration broker-tithes from the desk, or owes him an unnamed favor when the Council passes judgment.
+  * He knows the password to the **scullery dumbwaiter shaft** (*"Brass balances lead"*), which bypasses the lower stair landing—*if* the party promises to bring him Anaxagoras's personal tithe-ledger from the desk (auditing the regulatory taxes that the Abjurers levy on Conjuration students), or owes him an unnamed favor when the Council passes judgment.
 * **Reading Lysandros:** A **DC 12 Wisdom (Insight)** check reveals he is genuinely calculating his survival odds rather than laying an immediate trap, though he keeps careful mental notes of who leads the party (foreshadowing his ambiguous role in [The Disciples of Anaxagoras](./lyceum-guide.md#the-disciples-of-anaxagoras)).
 * **Using the Dumbwaiter:** Up to Small characters ride the rope-hoist easily; Medium characters must squeeze inside one at a time (**DC 11 Dexterity [Stealth]** group check to prevent the iron counterweight pulley from groaning within earshot of the landing).
 
@@ -59,7 +61,7 @@ At the top of the third-gallery landing stands Anaxagoras's oak door. Across the
 ### Inspecting the Ward
 * **Automatic Observation:** Faint white chalk dust glimmers across the door seams, and the air smells of ozone and cold lead.
 * **DC 11 Intelligence (Arcana) or (Investigation):** The seal combines an *Alarm* bell-trigger with a compressed 2nd-level Abjuration *Void-Knot* snare. Opening the door or scraping the chalk along the straight edges releases the folded energy outward.
-* **DC 13 Intelligence (Arcana) — or automatic for an Abjurer or anyone recalling Durnas Ironcord's question:** Look closely at the lower-left stone jamb where two lintel blocks meet at an acute angle. Just as **Durnas Ironcord** asked Anaxagoras, **the ward leaks at the corner**: a hairline thread of warm draft and faint violet sparks hisses softly out through the mortar seam!
+* **DC 13 Intelligence (Arcana) — or automatic for an Abjurer or anyone recalling Durnas Ironcord's question:** Look closely at the lower-left stone jamb where two lintel blocks meet at an acute angle. Just as **Durnas Ironcord** asked Anaxagoras, **the ward leaks at the corner**: a hairline thread of warm draft and faint silver sparks hisses softly out through the mortar seam!
 
 ### Triggering the Trap
 If a creature forces the door or breaks a straight chalk line without venting the corner first, the folded knot snaps:
@@ -78,7 +80,7 @@ The party can defeat the ward cleanly without setting off the alarm in several w
 Beyond the door lies a circular stone room smelling of dried thyme, squid ink, and cold beeswax. Moonlight slants through narrow casements onto scroll-racks, a cold brick hearth, a worktable strewn with geometric solids, and an upright rack by the window holding **Anaxagoras's ash-wood walking staff**—directly behind a chalked calibration circle containing two upright bronze measuring-rods and a clay alembic on a brazier stand.
 
 ### What an Initial Search Finds
-* **Standard Texts & Decoy Ledger:** On the desk sit permitted Lyceum commentaries and a Conjuration tithe-notebook showing Lysandros's father overpaid Abjuration transit fees—harmless to the party, useful as leverage with Lysandros, and notably *not* Anaxagoras's secret research.
+* **Standard Texts & Tithe Ledger:** On the desk sit permitted Lyceum commentaries and Anaxagoras's tithe-ledger auditing the regulatory taxes that the School of Abjuration levies on Conjurers. Its figures show that the Abjurers have been overcharging Lysandros's merchant father for his son's Conjuration tutelage—harmless to the party, useful as leverage with Lysandros, and notably *not* Anaxagoras's secret research.
 * **The Decoy Scroll-Tube (Psychic Trap):** Inside an unlocked cedar box on the desk rests an ivory scroll-tube stamped with a counterfeit Council seal. Anaxagoras left this decoy for snooping rivals, warded with a lingering [*Observer's Eye*](./compendium-of-magic.md#observers-eye) glyph (**DC 13 Intelligence [Investigation]** spots a smudge of dried squid ink and a tiny glass bead glued under the lid; **DC 12 Dexterity** with a knife or *Mage Hand* removes the bead safely).
   * **Effect:** Anyone opening the box with bare hands within 10 feet without removing the bead must succeed on a **DC 13 Intelligence saving throw** or hallucinate a silent, towering Council executioner swinging a bronze axe at their neck, taking **4 (1d6) psychic damage** and becoming frightened of the desk until the end of their next turn (apply the campaign [Psychic Damage](./compendium-of-magic.md#psychic-damage) house rule: this cannot kill a PC and recovers at 1 HP per round).
 
@@ -106,7 +108,7 @@ Lifting **Anaxagoras's walking staff** from the upright rack—or smashing the h
 
 Read aloud when the seal triggers:
 
-> A thin blue spark jumps from the staff-rack into the chalk circle. Two four-foot bronze measuring-rods engraved with Abjuration angles wrench themselves upright in midair with a sound like drawn blades. Beside them, the clay alembic on the brazier cracks open, spilling a hissing globe of quicksilver-gray vapor that knits itself into a grinning, soot-winged imp of hot steam!
+> A thin silver spark jumps from the staff-rack into the chalk circle. Two four-foot bronze measuring-rods engraved with Abjuration angles wrench themselves upright in midair with a sound like drawn blades. Beside them, the clay alembic on the brazier cracks open, spilling a hissing globe of quicksilver-gray vapor that knits itself into a grinning, soot-winged imp of hot steam!
 
 ### Foes (Difficult Encounter for Four 1st-Level Wizards)
 * **2 Inscribed Bronze Rods** — use the SRD **Flying Sword** stat block (*Small construct, unaligned*), with **14 HP** each (slightly worn training rods):
@@ -128,7 +130,7 @@ Read aloud when the seal triggers:
   * Discovering and scrubbing the **Chalk-Tether Flaw** drops the rods' AC from 17 to 13 and gives them disadvantage.
   * *Magic Missile* never misses AC 17; *Shield* and *Mage Armor* turn aside bronze strikes; *Ray of Frost* slows the mephit so its *Death Burst* pops safely away from the party—or right next to a Bronze Rod (**4 [1d8] fire damage** to adjacent rods!).
   * Throwing a heavy wool cloak or rug over a hovering rod (**contested Athletics or Sleight of Hand vs. +2**) tangles it for 1 round.
-* **Non-Lethal Fail-Forward:** The Bronze Rods are Lyceum security constructs programmed to knock intruders unconscious rather than strike characters already at 0 HP. If the whole party drops, Kal's *Observer's Eye* distraction scares off Eudoros on the stairs long enough for any PC who took psychic damage earlier—or Kal dragging them into the dumbwaiter—to get them out bruised, minus one piece of non-essential loot, before dawn.
+* **Non-Lethal Fail-Forward:** The Bronze Rods are Lyceum security constructs programmed to knock intruders unconscious rather than strike characters already at 0 HP. If the whole party drops, Kalli's *Observer's Eye* distraction scares off Eudoros on the stairs long enough for any PC who took psychic damage earlier—or Kalli dragging them into the dumbwaiter—to get them out bruised, minus one piece of non-essential loot, before dawn.
 
 ---
 

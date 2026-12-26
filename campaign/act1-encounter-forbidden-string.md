@@ -11,6 +11,8 @@ Before his arrest, Anaxagoras discovered that one of the Lyceum's buried foundat
 * **Featured Disciples:** **Aithra of the Fen** (human, posing as Transmutation / secretly Necromancy, 1st level) and **Melantha Smith's-Daughter** (half-orc, Transmutation, 3rd level).
 * **Advancement:** Characters begin at **1st level** and reach **2nd level** upon recovering the proscribed reliquary and escaping the cisterns.
 
+![DM Map 2: The Cistern of the Forbidden String](./act1-map-forbidden-string.svg)
+
 > **DM Note — Keeping Aithra's Secret (or Discovering It):** Aithra begins this adventure pretending to be a quiet Transmutation first-year (see [The Disciples of Anaxagoras](./lyceum-guide.md#the-disciples-of-anaxagoras)). Depending on how the parley in Scene 1 unfolds, the party might help protect her cover—or learn her true outlawed school early, forging a powerful bond of trust before Act 2's journey into the Black Fen.
 
 ---
@@ -47,7 +49,7 @@ Nikias steps partway into the lantern-light, addressing the party in a cultured,
 The party has several clever ways out without fighting a dangerous wizard duel:
 1. **Strike a Bargain or Counterfeit Swap (DC 12 Charisma [Persuasion] or [Deception]):** Agreeing to inspect the box together—or later slipping Nikias a blank bronze roof-tally disguised via *Illusory Script*, *Minor Illusion*, or a Transmutation focus's *False Memory of Matter* (*Counterfeit* mode!). Look closely: the funerary tablet is actually an ancient *xenia* grave-prayer (foreshadowing **Damis the Ewe-Leech** in Act 2!), which Nikias's cell misinterprets as a necromantic control formula.
 2. **Turn the Wardens' Sweep Against Him (DC 12 Charisma [Intimidation] or *Minor Illusion* / *Message*):** Producing the distant clang of bronze boots, boot-whistles, or flickering *Dancing Lights* down the upper stair convinces Nikias that Kleandros's Abjuration proctors are descending early. He hisses *"Leave the tablet behind the third pillar by dawn, fen-girl, or your tutor hears what your tuning fork really is,"* and melts into the side-drains.
-3. **Enchantment Leverage:** *Charm Person* (**Wisdom save +1**) turns Nikias remarkably candid: he reveals that a cracked Abjuration boundary-stone in the reservoir ahead has woken "something waterlogged in the sump," warning the party not to wade through the green sheen.
+3. **Enchantment Leverage:** *Charm Person* (**Wisdom save +1**) turns Nikias remarkably candid: he reveals that a cracked Abjuration boundary-stone in the reservoir ahead has woken "something waterlogged in the sump," warning the party not to wade through the tarnished silver-black sheen.
 
 ---
 
@@ -55,19 +57,19 @@ The party has several clever ways out without fighting a dangerous wizard duel:
 
 Beyond the archway opens the **Old Cistern**: a 40-foot-wide vaulted chamber supported by square limestone pillars. Knee-deep dark water fills the basin, split by a narrow, broken stone causeway leading to a bronze-piped vault door on the far wall.
 
-Halfway along the left wall, wedged into the foundation masonry, sits a **cracked pentagonal boundary-stone** etched with an Abjuration Void-Knot. Pale, oily green luminescence seeps from its corner-crack across a **10-foot gap** in the submerged causeway.
+Halfway along the left wall, wedged into the foundation masonry, sits a **cracked pentagonal boundary-stone** etched with an Abjuration Void-Knot. Oily, tarnished silver luminescence streaked with pitch-black threads seeps from its corner-crack across a **10-foot gap** in the submerged causeway.
 
 ### Inspecting the Hazard
-* **Automatic Sight:** Dead cellar-beetles and white cave-crabs float belly-up wherever the green film touches the water—yet twitch rhythmically every few seconds!
-* **DC 11 Intelligence (Arcana):** This is **overstuffed Void-Knot runoff** (see [*Tie Void-Knot*](./compendium-of-magic.md#tie-void-knot)), identical at miniature scale to what drains toward the southern ditches. Because the boundary-stone cracked at its corner-seam, half-digested spell energy electrifies the water in that 10-foot gap and tethers lingering animus to anything dead nearby.
+* **Automatic Sight:** Dead cellar-beetles and white cave-crabs float belly-up wherever the silver-black film touches the water—yet twitch rhythmically every few seconds!
+* **DC 11 Intelligence (Arcana):** This is **overstuffed Void-Knot runoff** (see [*Tie Void-Knot*](./compendium-of-magic.md#tie-void-knot)), identical at miniature scale to what drains toward the southern ditches: silver Abjuration mana curdling into pitch-black necrotic animus. Because the boundary-stone cracked at its corner-seam, half-digested spell energy electrifies the water in that 10-foot gap and tethers lingering animus to anything dead nearby.
 
 ### Effect of the Runoff Trap
-* Any living creature that wades into the 10-foot green-lit gap without protection must make a **DC 12 Constitution saving throw**, taking **4 (1d8) necrotic damage** on a failed save (half on a success) and suffering a brief phantom ringing in the ears (*disadvantage on its next Concentration check within 1 minute*).
+* Any living creature that wades into the 10-foot silver-black gap without protection must make a **DC 12 Constitution saving throw**, taking **4 (1d8) necrotic damage** on a failed save (half on a success) and suffering a brief phantom ringing in the ears (*disadvantage on its next Concentration check within 1 minute*).
 
 ### Crossing or Disarming Safely
 Reward 1st-level wizard ingenuity:
 * **Spells & Cantrips:** Casting *Floating Disk* ferries passengers dry across the gap; *Ray of Frost* freezes a solid 10-foot ice-slab over the runoff for 1 minute; *Jump* or *Expeditious Retreat* lets nimble characters leap the 10-foot gap (**Strength score ≥ 10** with a 10-foot running start, no check required, or **DC 10 Strength [Athletics]** from a standing hop!).
-* **Plugging or Bleeding the Seam (DC 12 Intelligence [Arcana] or [Investigation]):** Wedging a strip of **lead** (pried from old pipe-flanges along the wall) or unpicking chalk dust around the stone's corner-seam redirects the green trickle down a lower gutter-slot—clearing the causeway **and** cutting off the necrotic pulse feeding the undead in **Scene 4**!
+* **Plugging or Bleeding the Seam (DC 12 Intelligence [Arcana] or [Investigation]):** Wedging a strip of **lead** (pried from old pipe-flanges along the wall) or unpicking chalk dust around the stone's corner-seam redirects the silver-black trickle down a lower gutter-slot—clearing the causeway **and** cutting off the necrotic pulse feeding the undead in **Scene 4**!
 
 ---
 
@@ -107,13 +109,13 @@ As the heavy sluice-counterweights drop (or when the party starts back across th
 
 Read aloud:
 
-> The dark water beside the central pillar churns with pale green froth. Two bloated, lime-crusted corpses in rotted estate tunics haul themselves onto the slick causeway stones, geometric veins of green ward-light pulsing inside their cracked ribs. Above them, disturbed by the shifting pipes, two bat-winged, needle-beaked vermin drop from the warm bathhouse flues!
+> The dark water beside the central pillar churns with tarnished silver-black froth. Two bloated, lime-crusted corpses in rotted estate tunics haul themselves onto the slick causeway stones, geometric veins of tarnished silver and pitch-black ward-light pulsing inside their cracked ribs. Above them, disturbed by the shifting pipes, two bat-winged, needle-beaked vermin drop from the warm bathhouse flues!
 
 ### Foes (Difficult Encounter for Four 1st-Level Wizards)
 * **1 Runoff-Saturated Corpse** — use the SRD **Zombie** stat block (*Medium undead, neutral evil*):
   * **AC** 8, **HP** 22 (3d8 + 9), **Speed** 20 ft. (10 ft. in knee-deep water)
   * **Saves** Wis +0 | **Damage Immunities** poison | **Condition Immunities** poisoned
-  * **Undead Fortitude (Runoff-Linked):** When damage reduces the zombie to 0 HP, it makes a Con save (DC 5 + damage taken) to drop to 1 HP instead, unless the damage is radiant or a critical hit. **Tactical Weakness:** If the party **plugged or bled the cracked boundary-stone** in Scene 2—or hits the zombie with *Chill Touch*—its green veins gutter out and **Undead Fortitude ceases to function**!
+  * **Undead Fortitude (Runoff-Linked):** When damage reduces the zombie to 0 HP, it makes a Con save (DC 5 + damage taken) to drop to 1 HP instead, unless the damage is radiant or a critical hit. **Tactical Weakness:** If the party **plugged or bled the cracked boundary-stone** in Scene 2—or hits the zombie with *Chill Touch*—its silver-black veins gutter out and **Undead Fortitude ceases to function**!
   * **Action — Slam:** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) bludgeoning damage.
 * **1 Frayed-Thread Cadaver** — brittle drowned **Zombie** variant:
   * **AC** 8, **HP** 13, **Speed** 20 ft.; lacks *Undead Fortitude* (its thread is nearly spent); **Slam:** +3 to hit, 4 (1d6 + 1) bludgeoning damage. (If a secret Necromancer PC or Aithra expends a focus charge on *Pluck the Hollow Thread*, or a PC uses the *Scroll of Protection from Evil and Good* from the vault, this fight swings dramatically!)

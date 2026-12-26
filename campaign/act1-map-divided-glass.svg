@@ -1,242 +1,439 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e2e2" stroke-width="0.8"/>
-    </pattern>
-    <pattern id="roof" width="16" height="16" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="16" y2="0" stroke="#efefef" stroke-width="1"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e2e2" stroke-width="0.8" />
     </pattern>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
     </marker>
   </defs>
-
-  <!-- White Background -->
-  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
-
-  <!-- Title Banner -->
-  <rect x="24" y="16" width="912" height="40" fill="#ffffff" stroke="#000000" stroke-width="2"/>
-  <text x="38" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#000000">DM MAP 3: WESTERN ROOF-WALK &amp; THE OWL-LOFT</text>
-  <text x="922" y="41" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="1" fill="#000000">DM ONLY • ACT 1</text>
-
-  <!-- Map Canvas -->
-  <rect x="24" y="68" width="636" height="548" fill="#f7f7f7" stroke="#000000" stroke-width="2"/>
-  <rect x="24" y="68" width="636" height="548" fill="url(#grid)"/>
-
-  <!-- Western Perimeter Curtain Wall Spine (Separating Orchard Outside vs Lyceum Inside) -->
-  <rect x="196" y="76" width="24" height="532" fill="#d4d4d4" stroke="#000000" stroke-width="2.5"/>
-  <text x="110" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#000000">Western Orchard</text>
-  <text x="110" y="114" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#333333">(Outside Walls • 30 ft Below)</text>
-
-  <!-- ==================== AREA 1: COLONNADE OF THE SEVEN SUNDIALS (SE, GROUND) ==================== -->
-  <rect x="316" y="416" width="320" height="176" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <rect x="316" y="416" width="320" height="176" fill="url(#grid)"/>
-  <text x="456" y="582" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="bold" letter-spacing="0.5" fill="#000000">COLONNADE OF THE SEVEN SUNDIALS (GROUND)</text>
-
-  <!-- Colonnade Columns -->
-  <circle cx="340" cy="434" r="7" fill="#ffffff" stroke="#000000" stroke-width="2"/>
-  <circle cx="396" cy="434" r="7" fill="#ffffff" stroke="#000000" stroke-width="2"/>
-  <circle cx="452" cy="434" r="7" fill="#ffffff" stroke="#000000" stroke-width="2"/>
-  <circle cx="508" cy="434" r="7" fill="#ffffff" stroke="#000000" stroke-width="2"/>
-  <!-- Sundial Pedestals -->
-  <circle cx="368" cy="496" r="10" fill="#e8e8e8" stroke="#000000" stroke-width="1.6"/>
-  <line x1="368" y1="496" x2="375" y2="489" stroke="#000000" stroke-width="1.5"/>
-  <circle cx="368" cy="540" r="10" fill="#e8e8e8" stroke="#000000" stroke-width="1.6"/>
-  <line x1="368" y1="540" x2="375" y2="533" stroke="#000000" stroke-width="1.5"/>
-  <text x="368" y="562" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8">SUNDIALS</text>
-
-  <!-- Symposium Wine-Table (Euphranor) -->
-  <rect x="444" y="480" width="76" height="28" fill="#e8e8e8" stroke="#000000" stroke-width="1.8"/>
-  <circle cx="460" cy="494" r="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
-  <circle cx="502" cy="494" r="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
-  <text x="482" y="522" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold">WINE TABLE</text>
-
-  <!-- Cypress Trees -->
-  <circle cx="588" cy="524" r="14" fill="#e0e0e0" stroke="#000000" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <circle cx="588" cy="524" r="3" fill="#000000"/>
-  <text x="588" y="550" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8">CYPRESS</text>
-
-  <!-- Locked Brass Roof-Latch Stair & Ivy Climb to Area 2 -->
-  <rect x="564" y="348" width="48" height="68" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
-  <line x1="564" y1="360" x2="612" y2="360" stroke="#000000" stroke-width="1"/>
-  <line x1="564" y1="372" x2="612" y2="372" stroke="#000000" stroke-width="1"/>
-  <line x1="564" y1="384" x2="612" y2="384" stroke="#000000" stroke-width="1"/>
-  <line x1="564" y1="396" x2="612" y2="396" stroke="#000000" stroke-width="1"/>
-  <line x1="564" y1="408" x2="612" y2="408" stroke="#000000" stroke-width="1"/>
-  <!-- Locked Gate Bar -->
-  <rect x="572" y="413" width="32" height="6" fill="#000000"/>
-  <line x1="588" y1="404" x2="588" y2="356" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="588" y="432" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold">LOCKED GATE</text>
-  <text x="518" y="408" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-style="italic">Ivy Climb (DC 11)</text>
-
-  <!-- ==================== AREA 2: OBSERVATORY PARAPET WALK (NE, UPPER) ==================== -->
-  <rect x="484" y="180" width="152" height="168" fill="#ffffff" stroke="#000000" stroke-width="3"/>
-  <rect x="484" y="180" width="152" height="168" fill="url(#grid)"/>
-  <!-- Crenellations along North Edge -->
-  <rect x="492" y="174" width="20" height="8" fill="#000000"/>
-  <rect x="532" y="174" width="20" height="8" fill="#000000"/>
-  <rect x="572" y="174" width="20" height="8" fill="#000000"/>
-  <rect x="612" y="174" width="20" height="8" fill="#000000"/>
-  <text x="560" y="202" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold">LEAKING MERLON</text>
-  <text x="560" y="336" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold">OBSERVATORY WALK</text>
-
-  <!-- ==================== AREA 3: THE HUSH-GALLERY BRIDGE (CENTER) ==================== -->
-  <rect x="328" y="244" width="156" height="56" fill="#ffffff" stroke="#000000" stroke-width="3"/>
-  <rect x="328" y="244" width="156" height="56" fill="url(#grid)"/>
-  <line x1="484" y1="250" x2="484" y2="294" stroke="#ffffff" stroke-width="4"/>
-  <!-- 6 Pairs of Wind-Harps & Squid-Ink Glass Beads -->
-  <g fill="#000000">
-    <circle cx="348" cy="252" r="3"/><circle cx="348" cy="292" r="3"/>
-    <circle cx="372" cy="252" r="3"/><circle cx="372" cy="292" r="3"/>
-    <circle cx="396" cy="252" r="3"/><circle cx="396" cy="292" r="3"/>
-    <circle cx="420" cy="252" r="3"/><circle cx="420" cy="292" r="3"/>
-    <circle cx="444" cy="252" r="3"/><circle cx="444" cy="292" r="3"/>
-    <circle cx="468" cy="252" r="3"/><circle cx="468" cy="292" r="3"/>
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff" stroke="none" />
+  <g transform="translate(24,16)">
+    <g>
+      <rect x="0" y="0" width="912" height="40" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="14" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#000000">DM MAP 3: WESTERN ROOF-WALK &amp; THE OWL-LOFT</text>
+      <text x="898" y="25" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#000000" letter-spacing="1">DM ONLY • ACT 1</text>
+    </g>
   </g>
-  <rect x="398" y="220" width="16" height="16" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-  <text x="406" y="232" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="bold">T</text>
-  <text x="406" y="316" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold">HUSH-GALLERY (30 FT)</text>
-
-  <!-- ==================== AREA 4: OCTAGONAL OWL-LOFT CUPOLA ==================== -->
-  <polygon points="224,196 284,196 328,240 328,304 284,348 224,348 180,304 180,240" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-  <polygon points="224,196 284,196 328,240 328,304 284,348 224,348 180,304 180,240" fill="url(#grid)"/>
-  <!-- Open Bridge Doorway (East) and Postern Stair Doorway (South) -->
-  <line x1="328" y1="252" x2="328" y2="292" stroke="#ffffff" stroke-width="5"/>
-  <rect x="238" y="345" width="32" height="6" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
-  <!-- West Pulley Casement -->
-  <rect x="177" y="256" width="6" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
-
-  <!-- Central Limestone Pedestal & Divided-Glass Astrolabe [S] -->
-  <rect x="236" y="254" width="36" height="36" fill="#dcdcdc" stroke="#000000" stroke-width="2"/>
-  <circle cx="254" cy="272" r="11" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
-  <line x1="246" y1="264" x2="262" y2="280" stroke="#000000" stroke-width="1.5"/>
-  <rect x="276" y="248" width="16" height="16" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-  <text x="284" y="260" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="bold">S</text>
-
-  <!-- Three Mirror Sightlines (NE Harbor, S Black Fen, NW High Fold) -->
-  <line x1="262" y1="264" x2="314" y2="168" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-  <text x="320" y="162" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold">NE: HARBOR (Bronze)</text>
-
-  <line x1="244" y1="264" x2="188" y2="162" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-  <text x="184" y="154" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold">NW: HIGH FOLD (Silver)</text>
-
-  <line x1="264" y1="284" x2="290" y2="382" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-  <text x="292" y="396" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold">S: BLACK FEN (Inked)</text>
-
-  <!-- ==================== AREA 5: HAY-PULLEY & ORCHARD DROP ZONE ==================== -->
-  <!-- Overhanging Timber Pulley Beam -->
-  <line x1="180" y1="272" x2="132" y2="272" stroke="#000000" stroke-width="3.5"/>
-  <circle cx="132" cy="272" r="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
-  <!-- Orestes's Waiting Cart / Drop Zone 30 ft Below -->
-  <rect x="64" y="248" width="52" height="48" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <text x="90" y="310" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold">DROP ZONE</text>
-  <text x="90" y="321" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8">(Orestes Below)</text>
-
-  <!-- ==================== AREA 6: EXTERIOR POSTERN STAIR (SW) ==================== -->
-  <!-- Upper Postern Landing outside South Owl-Loft Door -->
-  <rect x="164" y="348" width="96" height="32" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <!-- Narrow Exterior Stone Stair Hugging West Wall -->
-  <rect x="164" y="380" width="32" height="148" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
-  <line x1="164" y1="396" x2="196" y2="396" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="412" x2="196" y2="412" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="428" x2="196" y2="428" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="444" x2="196" y2="444" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="460" x2="196" y2="460" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="476" x2="196" y2="476" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="492" x2="196" y2="492" stroke="#000000" stroke-width="1"/>
-  <line x1="164" y1="508" x2="196" y2="508" stroke="#000000" stroke-width="1"/>
-  <line x1="180" y1="520" x2="180" y2="390" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="154" y="456" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold">POSTERN STAIR</text>
-  <text x="154" y="468" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8">(Ares Approach)</text>
-
-  <!-- Numbered Encounter Badges -->
-  <g transform="translate(482,456)">
-    <circle cx="0" cy="0" r="11" fill="#000000"/>
-    <text x="0" y="4" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1</text>
+  <g transform="translate(24,68)">
+    <g>
+      <g>
+        <g>
+          <rect x="0" y="0" width="636" height="548" fill="#f7f7f7" />
+          <rect x="0" y="0" width="636" height="548" fill="url(#grid)" stroke="#000000" stroke-width="2" />
+        </g>
+        <g transform="translate(168,8)">
+          <rect x="0" y="0" width="24" height="532" fill="#d4d4d4" stroke="#000000" stroke-width="2.5" />
+        </g>
+        <g transform="translate(84,32)">
+          <g>
+            <text x="0" y="3.67" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-style="italic" fill="#000000">Western Orchard</text>
+            <text x="0" y="16.98" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#333333">(Outside Walls • 30 ft Below)</text>
+          </g>
+        </g>
+        <g transform="translate(288,360)">
+          <g>
+            <g>
+              <rect x="0" y="0" width="312" height="168" fill="#ffffff" />
+              <rect x="0" y="0" width="312" height="168" fill="url(#grid)" stroke="#000000" stroke-width="2.5" />
+            </g>
+            <g transform="translate(17,11)">
+              <circle cx="7" cy="7" r="7" fill="#ffffff" stroke="#000000" stroke-width="2" />
+            </g>
+            <g transform="translate(73,11)">
+              <circle cx="7" cy="7" r="7" fill="#ffffff" stroke="#000000" stroke-width="2" />
+            </g>
+            <g transform="translate(129,11)">
+              <circle cx="7" cy="7" r="7" fill="#ffffff" stroke="#000000" stroke-width="2" />
+            </g>
+            <g transform="translate(185,11)">
+              <circle cx="7" cy="7" r="7" fill="#ffffff" stroke="#000000" stroke-width="2" />
+            </g>
+            <g transform="translate(42,66)">
+              <g>
+                <circle cx="10" cy="10" r="10" fill="#e8e8e8" stroke="#000000" stroke-width="1.6" />
+                <g transform="translate(10,3)">
+                  <line x1="0" y1="7" x2="7" y2="0" stroke="#000000" stroke-width="1.5" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(42,108)">
+              <g>
+                <circle cx="10" cy="10" r="10" fill="#e8e8e8" stroke="#000000" stroke-width="1.6" />
+                <g transform="translate(10,3)">
+                  <line x1="0" y1="7" x2="7" y2="0" stroke="#000000" stroke-width="1.5" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(52,138)">
+              <text x="0" y="2.8" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#000000">SUNDIALS</text>
+            </g>
+            <g transform="translate(128,62)">
+              <g>
+                <rect x="0" y="0" width="76" height="28" fill="#e8e8e8" stroke="#000000" stroke-width="1.8" />
+                <g transform="translate(11,9)">
+                  <circle cx="5" cy="5" r="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" />
+                </g>
+                <g transform="translate(53,9)">
+                  <circle cx="5" cy="5" r="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(166,101)">
+              <text x="0" y="2.97" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">WINE TABLE</text>
+            </g>
+            <g transform="translate(155,29)">
+              <g>
+                <circle cx="11" cy="11" r="11" fill="#000000" stroke="none" />
+                <text x="11" y="15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1</text>
+              </g>
+            </g>
+            <g transform="translate(254,88)">
+              <g>
+                <circle cx="14" cy="14" r="14" fill="#e0e0e0" stroke="#000000" stroke-width="1.5" stroke-dasharray="3,2" />
+                <g transform="translate(11,11)">
+                  <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(268,126)">
+              <text x="0" y="2.8" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#000000">CYPRESS</text>
+            </g>
+            <g transform="translate(156,158)">
+              <text x="0" y="3.15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="bold" fill="#000000" letter-spacing="0.5">COLONNADE OF THE SEVEN SUNDIALS (GROUND)</text>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(456,120)">
+          <g>
+            <g>
+              <rect x="0" y="0" width="144" height="168" fill="#ffffff" />
+              <rect x="0" y="0" width="144" height="168" fill="url(#grid)" stroke="#000000" stroke-width="3" />
+            </g>
+            <g transform="translate(72,22)">
+              <text x="0" y="2.97" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">LEAKING MERLON</text>
+            </g>
+            <g transform="translate(72,156)">
+              <text x="0" y="2.97" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">OBSERVATORY WALK</text>
+            </g>
+            <g transform="translate(61,59)">
+              <g>
+                <circle cx="11" cy="11" r="11" fill="#000000" stroke="none" />
+                <text x="11" y="15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(464,114)">
+          <rect x="0" y="0" width="20" height="8" fill="#000000" stroke="none" />
+        </g>
+        <g transform="translate(502,114)">
+          <rect x="0" y="0" width="20" height="8" fill="#000000" stroke="none" />
+        </g>
+        <g transform="translate(540,114)">
+          <rect x="0" y="0" width="20" height="8" fill="#000000" stroke="none" />
+        </g>
+        <g transform="translate(576,114)">
+          <rect x="0" y="0" width="20" height="8" fill="#000000" stroke="none" />
+        </g>
+        <g transform="translate(540,288)">
+          <g>
+            <rect x="0" y="0" width="48" height="72" fill="#ffffff" stroke="#000000" stroke-width="2.2" />
+            <line x1="0" y1="12" x2="48" y2="12" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="24" x2="48" y2="24" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="36" x2="48" y2="36" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="48" x2="48" y2="48" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="60" x2="48" y2="60" stroke="#000000" stroke-width="1" />
+            <line x1="24" y1="62" x2="24" y2="10" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
+            <rect x="7.92" y="69" width="32.16" height="6" fill="#000000" />
+          </g>
+        </g>
+        <g transform="translate(564,374)">
+          <text x="0" y="2.8" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold" fill="#000000">LOCKED GATE</text>
+        </g>
+        <g transform="translate(496,352)">
+          <text x="0" y="2.8" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-style="italic" fill="#000000">Ivy Climb (DC 11)</text>
+        </g>
+        <g transform="translate(312,180)">
+          <g>
+            <g>
+              <rect x="0" y="0" width="144" height="48" fill="#ffffff" />
+              <rect x="0" y="0" width="144" height="48" fill="url(#grid)" stroke="#000000" stroke-width="3" />
+            </g>
+            <g transform="translate(15,4)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(15,38)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(37,4)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(37,38)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(59,4)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(59,38)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(81,4)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(81,38)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(103,4)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(103,38)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(125,4)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(125,38)">
+              <circle cx="3" cy="3" r="3" fill="#000000" stroke="none" />
+            </g>
+            <g transform="translate(61,13)">
+              <g>
+                <circle cx="11" cy="11" r="11" fill="#000000" stroke="none" />
+                <text x="11" y="15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(453,184)">
+          <g>
+            <line x1="3" y1="0" x2="3" y2="40" stroke="#ffffff" stroke-width="4" />
+          </g>
+        </g>
+        <g transform="translate(376,158)">
+          <g>
+            <rect x="0" y="0" width="16" height="16" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+            <text x="8" y="12" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9.9" font-weight="bold" fill="#000000">T</text>
+          </g>
+        </g>
+        <g transform="translate(384,241)">
+          <text x="0" y="2.97" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">HUSH-GALLERY (30 FT)</text>
+        </g>
+        <g transform="translate(168,132)">
+          <g>
+            <g>
+              <polygon points="42,0 102,0 144,42 144,102 102,144 42,144 0,102 0,42" fill="#ffffff" />
+              <polygon points="42,0 102,0 144,42 144,102 102,144 42,144 0,102 0,42" fill="url(#grid)" stroke="#000000" stroke-width="4" />
+            </g>
+            <g transform="translate(54,54)">
+              <g>
+                <rect x="0" y="0" width="36" height="36" fill="#dbdbdb" stroke="#000000" stroke-width="2" />
+                <g transform="translate(7,7)">
+                  <circle cx="11" cy="11" r="11" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+                </g>
+                <g transform="translate(10,10)">
+                  <line x1="0" y1="0" x2="16" y2="16" stroke="#000000" stroke-width="1.5" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(94,44)">
+              <g>
+                <rect x="0" y="0" width="16" height="16" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                <text x="8" y="12" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9.9" font-weight="bold" fill="#000000">S</text>
+              </g>
+            </g>
+            <g transform="translate(31,19)">
+              <g>
+                <circle cx="11" cy="11" r="11" fill="#000000" stroke="none" />
+                <text x="11" y="15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(309,185)">
+          <g>
+            <line x1="3" y1="0" x2="3" y2="38" stroke="#ffffff" stroke-width="5" />
+          </g>
+        </g>
+        <g transform="translate(224,273)">
+          <g>
+            <line x1="0" y1="3" x2="32" y2="3" stroke="#ffffff" stroke-width="5" />
+            <rect x="0" y="0" width="32" height="6" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+          </g>
+        </g>
+        <g transform="translate(165,188)">
+          <g>
+            <rect x="0" y="0" width="6" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+            <line x1="3" y1="0" x2="3" y2="32" stroke="#000000" stroke-width="1" />
+          </g>
+        </g>
+        <g transform="translate(248,102)">
+          <line x1="0" y1="94" x2="54" y2="0" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+        </g>
+        <g transform="translate(308,96)">
+          <text x="0" y="2.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold" fill="#000000">NE: HARBOR (Bronze)</text>
+        </g>
+        <g transform="translate(148,106)">
+          <line x1="82" y1="90" x2="0" y2="0" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+        </g>
+        <g transform="translate(144,100)">
+          <text x="0" y="2.8" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold" fill="#000000">NW: HIGH FOLD (Silver)</text>
+        </g>
+        <g transform="translate(250,216)">
+          <line x1="0" y1="0" x2="28" y2="96" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+        </g>
+        <g transform="translate(282,324)">
+          <text x="0" y="2.8" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="bold" fill="#000000">S: BLACK FEN (Inked)</text>
+        </g>
+        <g transform="translate(117,204)">
+          <line x1="48" y1="0" x2="0" y2="0" stroke="#000000" stroke-width="3.5" />
+        </g>
+        <g transform="translate(112,199)">
+          <circle cx="5" cy="5" r="5" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+        </g>
+        <g transform="translate(47,180)">
+          <rect x="0" y="0" width="52" height="48" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-dasharray="4,2" />
+        </g>
+        <g transform="translate(62,193)">
+          <g>
+            <circle cx="11" cy="11" r="11" fill="#000000" stroke="none" />
+            <text x="11" y="15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">5</text>
+          </g>
+        </g>
+        <g transform="translate(73,239)">
+          <g>
+            <text x="0" y="2.97" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">DROP ZONE</text>
+            <text x="0" y="14.8" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#000000">(Orestes Below)</text>
+          </g>
+        </g>
+        <g transform="translate(168,276)">
+          <rect x="0" y="0" width="96" height="32" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+        </g>
+        <g transform="translate(136,308)">
+          <g>
+            <rect x="0" y="0" width="32" height="144" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+            <line x1="0" y1="16" x2="32" y2="16" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="32" x2="32" y2="32" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="48" x2="32" y2="48" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="64" x2="32" y2="64" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="80" x2="32" y2="80" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="96" x2="32" y2="96" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="112" x2="32" y2="112" stroke="#000000" stroke-width="1" />
+            <line x1="0" y1="128" x2="32" y2="128" stroke="#000000" stroke-width="1" />
+            <line x1="16" y1="134" x2="16" y2="10" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
+          </g>
+        </g>
+        <g transform="translate(173,281)">
+          <g>
+            <circle cx="11" cy="11" r="11" fill="#000000" stroke="none" />
+            <text x="11" y="15" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">6</text>
+          </g>
+        </g>
+        <g transform="translate(128,376)">
+          <text x="0" y="2.97" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">POSTERN STAIR</text>
+        </g>
+        <g transform="translate(128,388)">
+          <text x="0" y="2.8" text-anchor="end" font-family="'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#000000">(Ares Approach)</text>
+        </g>
+        <g transform="translate(14,480)">
+          <g>
+            <rect x="0" y="0" width="246" height="52" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+            <g transform="translate(16,8)">
+              <g>
+                <g>
+                  <line x1="10" y1="24" x2="10" y2="2" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
+                  <text x="10" y="35" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" font-weight="bold" fill="#000000">N</text>
+                </g>
+                <g transform="translate(34,7)">
+                  <g>
+                    <g transform="translate(0,0)">
+                      <rect x="0" y="0" width="24" height="6" fill="#000000" stroke="#000000" stroke-width="1" />
+                    </g>
+                    <g transform="translate(24,0)">
+                      <rect x="0" y="0" width="24" height="6" fill="#ffffff" stroke="#000000" stroke-width="1" />
+                    </g>
+                    <g transform="translate(48,0)">
+                      <rect x="0" y="0" width="24" height="6" fill="#000000" stroke="#000000" stroke-width="1" />
+                    </g>
+                    <g transform="translate(72,0)">
+                      <rect x="0" y="0" width="24" height="6" fill="#ffffff" stroke="#000000" stroke-width="1" />
+                    </g>
+                    <text x="0" y="19" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#000000">0</text>
+                    <text x="48" y="19" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#000000">10 ft</text>
+                    <text x="88" y="19" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#000000">20 ft (1 sq = 5 ft)</text>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(650,0)">
+        <g>
+          <rect x="0" y="0" width="262" height="548" fill="#ffffff" stroke="#000000" stroke-width="2" />
+          <g>
+            <rect x="0" y="0" width="262" height="28" fill="#000000" stroke="none" />
+            <text x="131" y="18.76" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" letter-spacing="0.8">ENCOUNTER KEY</text>
+          </g>
+          <g transform="translate(14,40)">
+            <g>
+              <text x="0" y="11" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000">1. Colonnade of Seven Sundials</text>
+              <text x="10" y="26" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Clerk Euphranor at wine-table holds brass</text>
+              <text x="10" y="39" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">roof-key &amp; student wax tablet.</text>
+              <text x="0" y="55" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000">2. Observatory Parapet Walk</text>
+              <text x="10" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Durnas Ironcord inspects leaking north merlon;</text>
+              <text x="10" y="83" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">warns of 4th-beat step.</text>
+              <text x="0" y="99" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000">3. The Hush-Gallery Bridge [T]</text>
+              <text x="10" y="114" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Wind-harps &amp; inked glass beads; step on 4th beat</text>
+              <text x="10" y="127" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">or take 1d6 psychic.</text>
+              <text x="0" y="143" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000">4. Octagonal Owl-Loft [S]</text>
+              <text x="10" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Align Bronze (NE), Inked (S), and Silver (NW)</text>
+              <text x="10" y="171" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">mirrors to open plinth.</text>
+              <text x="0" y="187" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000">5. Hay-Pulley &amp; Orchard Drop</text>
+              <text x="10" y="202" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">30-ft drop over western wall to cache Exile Chest</text>
+              <text x="10" y="215" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">with Orestes below.</text>
+              <text x="0" y="231" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="bold" fill="#000000">6. Exterior Postern Stair</text>
+              <text x="10" y="246" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Ares Shrine-Agent (Chime javelin, 4-rd alarm) &amp; 2</text>
+              <text x="10" y="259" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Red-Cloak Press-Men climb.</text>
+            </g>
+          </g>
+          <g transform="translate(12,412)">
+            <g>
+              <line x1="0" y1="0" x2="238" y2="0" stroke="#000000" stroke-width="1.5" />
+              <text x="2" y="19" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#000000" letter-spacing="0.6">MAP SYMBOLS</text>
+              <g transform="translate(2.5,32.85)">
+                <rect x="0" y="0" width="15" height="15" fill="#d4d4d4" stroke="#000000" stroke-width="1.8" />
+              </g>
+              <g transform="translate(26,40.35)">
+                <text x="0" y="3.5" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Lyceum western perimeter wall</text>
+              </g>
+              <g transform="translate(2,63.35)">
+                <line x1="0" y1="0" x2="16" y2="0" stroke="#000000" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arrow)" />
+              </g>
+              <g transform="translate(26,63.35)">
+                <text x="0" y="3.5" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Astrolabe mirror sightline</text>
+              </g>
+              <g transform="translate(2.5,78.85)">
+                <g>
+                  <rect x="0" y="0" width="15" height="15" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                  <text x="7.5" y="11.25" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="bold" fill="#000000">T</text>
+                </g>
+              </g>
+              <g transform="translate(26,86.35)">
+                <text x="0" y="3.5" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Psychic chime-ward hazard</text>
+              </g>
+              <g transform="translate(2.5,101.85)">
+                <g>
+                  <rect x="0" y="0" width="15" height="15" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                  <text x="7.5" y="11.25" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="bold" fill="#000000">S</text>
+                </g>
+              </g>
+              <g transform="translate(26,109.35)">
+                <text x="0" y="3.5" font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#000000">Hidden plinth drawer &amp; Exile Chest</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
   </g>
-  <g transform="translate(560,248)">
-    <circle cx="0" cy="0" r="11" fill="#000000"/>
-    <text x="0" y="4" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2</text>
-  </g>
-  <g transform="translate(406,272)">
-    <circle cx="0" cy="0" r="11" fill="#000000"/>
-    <text x="0" y="4" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3</text>
-  </g>
-  <g transform="translate(222,226)">
-    <circle cx="0" cy="0" r="11" fill="#000000"/>
-    <text x="0" y="4" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4</text>
-  </g>
-  <g transform="translate(90,272)">
-    <circle cx="0" cy="0" r="11" fill="#000000"/>
-    <text x="0" y="4" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">5</text>
-  </g>
-  <g transform="translate(180,364)">
-    <circle cx="0" cy="0" r="11" fill="#000000"/>
-    <text x="0" y="4" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">6</text>
-  </g>
-
-  <!-- Compass & Scale Bar Box -->
-  <rect x="38" y="548" width="246" height="52" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-  <g transform="translate(66,580)">
-    <line x1="0" y1="6" x2="0" y2="-18" stroke="#000000" stroke-width="2" marker-end="url(#arrow)"/>
-    <text x="0" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="bold">N</text>
-  </g>
-  <g transform="translate(100,564)">
-    <rect x="0" y="0" width="24" height="6" fill="#000000" stroke="#000000" stroke-width="1"/>
-    <rect x="24" y="0" width="24" height="6" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-    <rect x="48" y="0" width="24" height="6" fill="#000000" stroke="#000000" stroke-width="1"/>
-    <rect x="72" y="0" width="24" height="6" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-    <text x="0" y="20" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9">0</text>
-    <text x="48" y="20" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9">10 ft</text>
-    <text x="114" y="20" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9">20 ft (1 sq = 5 ft)</text>
-  </g>
-
-  <!-- ==================== DM KEY & LEGEND PANEL ==================== -->
-  <rect x="674" y="68" width="262" height="548" fill="#ffffff" stroke="#000000" stroke-width="2"/>
-  <rect x="674" y="68" width="262" height="28" fill="#000000"/>
-  <text x="805" y="87" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0.8" fill="#ffffff">ENCOUNTER KEY</text>
-
-  <g font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#000000">
-    <text x="688" y="120" font-weight="bold">1. Colonnade of Seven Sundials</text>
-    <text x="698" y="135" font-size="10">Clerk Euphranor at wine-table holds</text>
-    <text x="698" y="148" font-size="10">brass roof-key &amp; student wax tablet.</text>
-
-    <text x="688" y="176" font-weight="bold">2. Observatory Parapet Walk</text>
-    <text x="698" y="191" font-size="10">Durnas Ironcord inspects leaking</text>
-    <text x="698" y="204" font-size="10">north merlon; warns of 4th-beat step.</text>
-
-    <text x="688" y="232" font-weight="bold">3. The Hush-Gallery Bridge [T]</text>
-    <text x="698" y="247" font-size="10">Wind-harps &amp; inked glass beads; step</text>
-    <text x="698" y="260" font-size="10">on 4th beat or take 1d6 psychic.</text>
-
-    <text x="688" y="288" font-weight="bold">4. Octagonal Owl-Loft [S]</text>
-    <text x="698" y="303" font-size="10">Align Bronze (NE), Inked (S), and</text>
-    <text x="698" y="316" font-size="10">Silver (NW) mirrors to open plinth.</text>
-
-    <text x="688" y="344" font-weight="bold">5. Hay-Pulley &amp; Orchard Drop</text>
-    <text x="698" y="359" font-size="10">30-ft drop over western wall to cache</text>
-    <text x="698" y="372" font-size="10">Exile Chest with Orestes below.</text>
-
-    <text x="688" y="400" font-weight="bold">6. Exterior Postern Stair</text>
-    <text x="698" y="415" font-size="10">Ares Shrine-Agent (Chime javelin, 4-rd</text>
-    <text x="698" y="428" font-size="10">alarm) &amp; 2 Red-Cloak Press-Men climb.</text>
-  </g>
-
-  <!-- Map Symbols -->
-  <line x1="686" y1="462" x2="924" y2="462" stroke="#000000" stroke-width="1.5"/>
-  <text x="688" y="481" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="0.6" fill="#000000">MAP SYMBOLS</text>
-
-  <rect x="688" y="494" width="15" height="15" fill="#d4d4d4" stroke="#000000" stroke-width="1.8"/>
-  <text x="712" y="505" font-family="Georgia, serif" font-size="10">Lyceum western perimeter wall</text>
-
-  <line x1="688" y1="524" x2="704" y2="524" stroke="#000000" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
-  <text x="712" y="527" font-family="Georgia, serif" font-size="10">Astrolabe mirror sightline</text>
-
-  <rect x="688" y="540" width="15" height="15" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-  <text x="695.5" y="551.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="bold">T</text>
-  <text x="712" y="551" font-family="Georgia, serif" font-size="10">Psychic chime-ward hazard</text>
-
-  <rect x="688" y="564" width="15" height="15" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-  <text x="695.5" y="575.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="bold">S</text>
-  <text x="712" y="575" font-family="Georgia, serif" font-size="10">Hidden plinth drawer &amp; Exile Chest</text>
 </svg>
