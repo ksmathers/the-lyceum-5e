@@ -1,5 +1,6 @@
 import contextlib
 import io
+import math
 import re
 import sys
 import tempfile
@@ -16,6 +17,7 @@ from map_gen import (  # noqa: E402
     CELL_PX,
     MAP_REGISTRY,
     AnnotationBadge,
+    CircleShape,
     CircularRoom,
     Container,
     Door,
@@ -23,11 +25,13 @@ from map_gen import (  # noqa: E402
     Fill,
     HatchFill,
     HStack,
+    HoistShaft,
     KeyEntry,
     MarkerTag,
     MiniaturePrintLayout,
     Outline,
     Page,
+    Pillar,
     RectRoom,
     RectShape,
     RenderContext,
@@ -138,6 +142,59 @@ class LayoutAndPrimitiveTests(unittest.TestCase):
 
 
 class CampaignMapGenerationTests(unittest.TestCase):
+    def test_sealed_study_levels_have_aligned_open_portico_access(self):
+        page = build_sealed_study_map()
+        ground, gallery = (region.panel for region in page.printable_regions)
+        rooms = [child for child in gallery.children if isinstance(child.element, CircularRoom)]
+        self.assertEqual(len(rooms), 2)
+        outer, study = rooms
+        self.assertEqual(outer.pt("center"), study.pt("center"))
+        self.assertEqual(outer.element.radius - study.element.radius, 3 * CELL_PX)
+        self.assertLess(outer.element.wall.width, study.element.wall.width)
+
+        overhead = [child for child in ground.children if isinstance(child.element, CircleShape) and child.element.radius == outer.element.radius]
+        self.assertEqual(len(overhead), 1)
+        self.assertEqual(overhead[0].pt("center"), outer.pt("center"))
+        self.assertIsNotNone(overhead[0].element.outline.dash)
+        ground_rooms = [child for child in ground.children if isinstance(child.element, CircularRoom)]
+        self.assertEqual(len(ground_rooms), 1)
+        self.assertEqual(ground_rooms[0].pt("center"), study.pt("center"))
+        self.assertEqual(ground_rooms[0].element.radius, study.element.radius)
+        self.assertFalse(any(isinstance(child.element, RectRoom) for child in ground.children))
+        ground_door = next(child for child in ground.children if isinstance(child.element, Door))
+        self.assertEqual(ground_door.pt(), ground_rooms[0].pt("s"))
+
+        for kind in (SpiralStair, HoistShaft):
+            lower = next(child for child in ground.children if isinstance(child.element, kind))
+            upper = next(child for child in gallery.children if isinstance(child.element, kind))
+            self.assertEqual(lower.pt("center"), upper.pt("center"))
+            self.assertGreater(upper.pt().y, study.pt("s").y)
+            if kind is SpiralStair:
+                distance = math.hypot(upper.pt().x - study.pt().x, upper.pt().y - study.pt().y)
+                self.assertGreater(distance - upper.element.radius, study.element.radius)
+                self.assertLess(distance + upper.element.radius, outer.element.radius)
+            else:
+                for corner in ("nw", "ne", "sw", "se"):
+                    point = upper.pt(corner)
+                    distance = math.hypot(point.x - study.pt().x, point.y - study.pt().y)
+                    self.assertGreater(distance, study.element.radius)
+                    self.assertLess(distance, outer.element.radius)
+        stair = next(child for child in gallery.children if isinstance(child.element, SpiralStair))
+        hoist = next(child for child in gallery.children if isinstance(child.element, HoistShaft))
+        self.assertLess(hoist.pt().x, study.pt().x)
+        self.assertGreater(stair.pt().x, study.pt().x)
+        desk = next(child for child in ground.children if isinstance(child.element, Table) and child.element.chairs)
+        for corner in ("nw", "ne", "sw", "se"):
+            point = desk.pt(corner)
+            distance = math.hypot(point.x - study.pt().x, point.y - study.pt().y)
+            self.assertGreater(distance, study.element.radius)
+            self.assertLess(distance, outer.element.radius)
+
+        lower_columns = [child.pt() for child in ground.children if isinstance(child.element, Pillar)]
+        upper_columns = [child.pt() for child in gallery.children if isinstance(child.element, Pillar)]
+        self.assertEqual(lower_columns, upper_columns)
+        self.assertGreater(len(lower_columns), 0)
+
     def test_all_registered_maps_generate_valid_xml_and_match_campaign_files(self):
         self.assertEqual(set(MAP_REGISTRY), {"sealed-study", "forbidden-string", "divided-glass"})
         for name, (path, builder) in MAP_REGISTRY.items():
@@ -200,7 +257,7 @@ class MiniaturePrintTests(unittest.TestCase):
 
     def test_pdf_output_mediabox_sheet_count_and_browser_ctm_scale(self):
         layout = MiniaturePrintLayout(build_sealed_study_map(), scale_mm=24.0)
-        self.assertEqual(len(layout.tiles), 8)
+        self.assertEqual(len(layout.tiles), 12)
         self.assertEqual(layout.orientation, "portrait")
 
         with sync_playwright() as p:

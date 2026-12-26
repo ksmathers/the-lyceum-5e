@@ -2246,7 +2246,9 @@ class TreeCanopy(Container):
 
 def build_sealed_study_map() -> Page:
     """DM Map 1: The Sealed Study & Gnomon Tower (two-floor cutaway layout)."""
-    page = Page("DM MAP 1: THE SEALED STUDY & GNOMON TOWER", subtitle="DM ONLY • ACT 1")
+    panel_width = 432.0
+    page_width = 2 * PAGE_MARGIN_X + 2 * panel_width + 12.0 + 24.0 + PANEL_GAP + SIDEBAR_WIDTH
+    page = Page("DM MAP 1: THE SEALED STUDY & GNOMON TOWER", subtitle="DM ONLY • ACT 1", width=page_width)
     map_width = page.body_width - SIDEBAR_WIDTH - PANEL_GAP
 
     frame = MapPanel(
@@ -2256,50 +2258,53 @@ def build_sealed_study_map() -> Page:
         outline=Outline(width=2.0),
     )
 
-    # Split map frame into 1st Floor (left) and 3rd Gallery (right) cutaways
     cutaway_h = page.body_height - 24.0
-    floor1 = MapPanel(288.0, cutaway_h, title="1ST FLOOR: PORTICO & STAIR LANDING", grid=SquareGrid(), outline=Outline(width=1.5))
-    gallery3 = MapPanel(312.0, cutaway_h, title="3RD GALLERY: ANAXAGORAS'S STUDY", grid=SquareGrid(), outline=Outline(width=1.5))
+    floor1 = MapPanel(panel_width, cutaway_h, title="GROUND: OPEN COLONNADE & STAIR", grid=SquareGrid(), outline=Outline(width=1.5))
+    gallery3 = MapPanel(panel_width, cutaway_h, title="3RD GALLERY: ANAXAGORAS'S STUDY", grid=SquareGrid(), outline=Outline(width=1.5))
     frame.place(HStack([floor1, gallery3], gap=12.0, padding=12.0), at="nw", anchor="nw")
 
-    # ---- Left Cutaway: 1st Floor ----
-    landing = floor1.place(RectRoom(176.0, 240.0, wall=Outline(width=3.0)), at=(84.0, 60.0), anchor="nw")
-    alcove = floor1.place(RectRoom(64.0, 84.0, wall=Outline(width=3.0)), at=landing.pt("nw"), anchor="ne")
-    floor1.place(Door(24.0, orientation="v", kind="standard"), at=alcove.pt("e", dy=2.0), anchor="center")
+    center = Point(panel_width / 2.0, 252.0)
+    study_radius = 134.0
+    outer_radius = study_radius + 3 * CELL_PX  # 15 ft of gallery
+    access_radius = study_radius + 1.5 * CELL_PX
+    hoist_position = center.polar(access_radius, 125.0)
+    stair_position = center.polar(access_radius, 55.0)
 
-    hoist_in = alcove.element.place(HoistShaft(32.0), at="n", anchor="n", dy=10.0)
-    alcove.element.place(Label.room("HOIST"), at=hoist_in.pt("s", dy=11.0), anchor="n")
-    alcove.element.place(AnnotationBadge(3), at="s", anchor="center", dy=-12.0)
+    # The dashed circle is the overhanging floor above, not a ground-level wall.
+    floor1.place(CircleShape(outer_radius, fill=Fill.none(), outline=Outline(width=1.5, dash=(6, 4))), at=center, anchor="center")
+    floor1.place(Label.room("DASHED: PORTICO ABOVE", size=8.0), at=(center.x, 35.0), anchor="center")
+    ground_room = floor1.place(CircularRoom(study_radius, grid=None, wall=Outline(width=4.5)), at=center, anchor="center")
+    ground_room.element.place(Label.room("INTERIOR NOT MAPPED"), at="center", anchor="center")
+    floor1.place(Door(36.0, thickness=8.0, orientation="h", kind="standard"), at=ground_room.pt("s"), anchor="center")
+    for angle in range(15, 360, 30):
+        floor1.place(Pillar(12.0), at=center.polar(outer_radius - 8.0, angle), anchor="center")
 
-    stair_up = landing.element.place(SpiralStair(34.0, direction="up"), at="ne", anchor="ne", dx=-18.0, dy=18.0)
-    landing.element.place(Label.room("STAIR UP"), at=stair_up.pt("s", dy=11.0), anchor="n")
+    hoist_in = floor1.place(HoistShaft(32.0), at=hoist_position, anchor="center")
+    floor1.place(Label.room("HOIST"), at=hoist_in.pt("s", dy=11.0), anchor="n")
+    floor1.place(AnnotationBadge(3), at=hoist_in.pt("n", dy=-14.0), anchor="center")
 
-    desk = landing.element.place(Table(54.0, 26.0, chairs=("s",)), at="sw", anchor="sw", dx=18.0, dy=-98.0)
+    floor1.place(SpiralStair(30.0, direction="up"), at=stair_position, anchor="center")
+    floor1.place(Label.room("STAIR UP"), at=(375.0, 437.0), anchor="center")
+
+    desk = floor1.place(Table(48.0, 22.0, chairs=("s",)), at=(365.0, 315.0), anchor="center")
     desk.element.place(Label("DESK", font=FontStyle(size=8.5)), at="center", anchor="center")
-    clepsydra = landing.element.place(CircleShape(11.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.8)), at=desk.pt("e", dx=16.0), anchor="w")
-    landing.element.place(CircleShape(6.0, fill=Fill.none(), outline=Outline(width=1.0, dash=(2, 2))), at=clepsydra.pt("center"), anchor="center")
-    landing.element.place(Label("CLOCK", font=FontStyle(size=8.0)), at=clepsydra.pt("s", dy=10.0), anchor="n")
-    landing.element.place(AnnotationBadge(2), at=(45.0, 82.0), anchor="center")
+    clepsydra = floor1.place(CircleShape(11.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.8)), at=desk.pt("n", dy=-8.0), anchor="s")
+    floor1.place(CircleShape(6.0, fill=Fill.none(), outline=Outline(width=1.0, dash=(2, 2))), at=clepsydra.pt("center"), anchor="center")
+    floor1.place(Label("CLOCK", font=FontStyle(size=8.0)), at=clepsydra.pt("n", dy=-5.0), anchor="s")
+    floor1.place(AnnotationBadge(2), at=desk.pt("s", dy=35.0), anchor="center")
 
-    floor1.place(Door(32.0, orientation="h", kind="swing", swing="nw"), at=landing.pt("s"), anchor="center")
+    bench = floor1.place(Table(52.0, 16.0, outline=Outline(width=1.5)), at=(96.0, 132.0), anchor="center")
+    floor1.place(Label("BENCH", font=FontStyle(size=8.5)), at=bench.pt("s", dy=11.0), anchor="n")
+    lantern = floor1.place(CircleShape(5.0, outline=Outline(width=1.5)), at=bench.pt("e", dx=14.0), anchor="center")
+    floor1.place(CircleShape(1.5, fill=Fill.solid("#000000"), outline=Outline.none()), at=lantern.pt("center"), anchor="center")
+    floor1.place(AnnotationBadge(1), at=bench.pt("n", dy=-16.0), anchor="center")
+    floor1.place(Label.region("OPEN GROUND / COURTYARD"), at=(center.x, 470.0), anchor="center")
 
-    portico = floor1.place(
-        RectRoom(240.0, 168.0, fill=Fill.none(), grid=None, wall=Outline(width=2.0, dash=(6, 4))),
-        at=landing.pt("se"),
-        anchor="ne",
-    )
-    for col_x in (16.0, 70.0, 124.0, 178.0, 228.0):
-        portico.element.place(Pillar(16.0, shape="circle", outline=Outline(width=2.2)), at=(col_x, portico.element.height), anchor="center")
-    bench = portico.element.place(Table(52.0, 16.0, outline=Outline(width=1.5)), at="nw", anchor="nw", dx=20.0, dy=44.0)
-    portico.element.place(Label("BENCH", font=FontStyle(size=8.5)), at=bench.pt("s", dy=11.0), anchor="n")
-    lantern = portico.element.place(CircleShape(5.0, outline=Outline(width=1.5)), at=bench.pt("e", dx=14.0), anchor="center")
-    portico.element.place(CircleShape(1.5, fill=Fill.solid("#000000"), outline=Outline.none()), at=lantern.pt("center"), anchor="center")
-    portico.element.place(AnnotationBadge(1), at="center", anchor="center", dy=12.0)
-    floor1.place(Label.region("Inner Quadrangle Courtyard (South)"), at=portico.pt("s", dy=24.0), anchor="n")
-
-    # ---- Right Cutaway: 3rd Gallery & Circular Tower Study ----
-    study = gallery3.place(CircularRoom(134.0, wall=Outline(width=4.5)), at=gallery3.content_pt("n", dy=18.0), anchor="n")
-    upper_landing = gallery3.place(RectRoom(240.0, 136.0, wall=Outline(width=3.0)), at=study.pt("s"), anchor="n")
+    # The thin outer circle marks an unguarded floor edge, not a wall.
+    gallery3.place(CircularRoom(outer_radius, wall=Outline(width=1.2)), at=center, anchor="center")
+    study = gallery3.place(CircularRoom(study_radius, wall=Outline(width=4.5)), at=center, anchor="center")
+    for angle in range(15, 360, 30):
+        gallery3.place(Pillar(12.0), at=center.polar(outer_radius - 8.0, angle), anchor="center")
 
     # Casement windows along N, W, E curved walls
     gallery3.place(Door(32.0, thickness=8.0, orientation="h", kind="casement"), at=study.wall_pt(-90.0), anchor="center")
@@ -2310,16 +2315,16 @@ def build_sealed_study_map() -> Page:
     ward_door = gallery3.place(Door(36.0, thickness=8.0, orientation="h", kind="warded"), at=study.pt("s"), anchor="center")
     leak_pt = ward_door.pt("sw", dx=-2.0, dy=0.0)
     gallery3.place(CircleShape(4.0, outline=Outline(width=1.5)), at=leak_pt, anchor="center", dm_only=True)
-    callout = LineShape((16.0, 0.0), (0.0, 14.0), outline=Outline(width=1.2, dash=(2, 2)))
-    gallery3.place(callout, at=leak_pt.offset(-4.0, 4.0), anchor="ne", dm_only=True)
-    gallery3.place(Label.room("CORNER LEAK [T]", align="end", size=8.0), at=leak_pt.offset(-16.0, 26.0), anchor="e", dm_only=True)
-    upper_landing.element.place(AnnotationBadge(4), at="n", anchor="center", dx=26.0, dy=28.0)
+    callout = LineShape((0.0, 0.0), (0.0, 38.0), outline=Outline(width=1.2, dash=(2, 2)))
+    gallery3.place(callout, at=leak_pt.offset(0.0, -42.0), anchor="nw", dm_only=True)
+    gallery3.place(Label.room("CORNER LEAK [T]", size=8.0), at=(center.x - 10.0, center.y + 78.0), anchor="center", dm_only=True)
+    gallery3.place(AnnotationBadge(4), at=ward_door.pt("s", dx=26.0, dy=20.0), anchor="center")
 
-    # Upper landing hoist exit & spiral stair down (counter-clockwise)
-    hoist_out = upper_landing.element.place(HoistShaft(32.0), at="w", anchor="w", dx=14.0, dy=-2.0)
-    upper_landing.element.place(Label.room("HOIST EXIT"), at=hoist_out.pt("s", dy=11.0), anchor="n")
-    stair_down = upper_landing.element.place(SpiralStair(34.0, direction="down"), at="e", anchor="e", dx=-14.0, dy=-2.0)
-    upper_landing.element.place(Label.room("STAIR DOWN"), at=stair_down.pt("s", dy=11.0), anchor="n")
+    hoist_out = gallery3.place(HoistShaft(32.0), at=hoist_position, anchor="center")
+    gallery3.place(Label.room("HOIST EXIT"), at=hoist_out.pt("s", dy=11.0), anchor="n")
+    gallery3.place(SpiralStair(30.0, direction="down"), at=stair_position, anchor="center")
+    gallery3.place(Label.room("STAIR DOWN"), at=(375.0, 437.0), anchor="center")
+    gallery3.place(Label.room("15 FT PORTICO - OPEN EDGE / NO RAIL", size=8.0), at=(center.x, 470.0), anchor="center")
 
     # Area 6: Brick Hearth & Disguised Lamp Brick [S]
     hearth = study.element.place(Table(56.0, 24.0, fill=Fill.shaded(0.14), outline=Outline(width=2.0), rotation=-38.0), at=(60.0, 52.0), anchor="center")
@@ -2351,18 +2356,18 @@ def build_sealed_study_map() -> Page:
     study.element.place(AnnotationBadge(7), at=calib.pt("center", dy=-12.0), anchor="center")
 
     # Compass & Scale along bottom of 3rd Gallery cutaway
-    gallery3.place(CompassScaleBox(framed=False, width=220.0, height=40.0), at="sw", anchor="sw", dx=20.0, dy=-6.0)
+    gallery3.place(CompassScaleBox(framed=False, width=220.0, height=40.0), at="sw", anchor="sw", dx=20.0, dy=-2.0)
 
     # Tile the two floors separately for miniature battlemaps so each floor lays down independently
-    page.add_printable_region("Gnomon Tower — 1st Floor", floor1, BBox(0.0, 36.0, 288.0, 476.0))
-    page.add_printable_region("Gnomon Tower — 3rd Gallery", gallery3, BBox(0.0, 32.0, 312.0, 432.0))
+    page.add_printable_region("Gnomon Tower — Ground", floor1, BBox(0.0, 36.0, panel_width, 456.0))
+    page.add_printable_region("Gnomon Tower — 3rd Gallery", gallery3, BBox(0.0, 36.0, panel_width, 456.0))
 
     # ---- Right Sidebar: Encounter Key & Symbols ----
     sidebar = EncounterKeyPanel(
         entries=[
-            KeyEntry("1. Portico of Measures", "Colonnade bench & lantern; Lysandros offers scullery hoist password."),
-            KeyEntry("2. Gallery of the Water-Clock", "Night-scribe Eudoros at desk beside bronze clepsydra & spiral stair up."),
-            KeyEntry("3. Scullery Dumbwaiter Shaft", "Rope hoist bypassing Area 2 directly to the 3rd-gallery landing."),
+            KeyEntry("1. Portico of Measures", "Open colonnade; Lysandros offers scullery hoist password."),
+            KeyEntry("2. Water-Clock", "Eudoros at desk on open ground beneath the portico, beside the spiral stair."),
+            KeyEntry("3. Scullery Dumbwaiter", "Hoist across the door from stair, from ground to third gallery."),
             KeyEntry("4. Leaking Corner-Ward [T]", "Chalk Void-Knot & Alarm seal. Bleeds safely at acute lower-left jamb seam."),
             KeyEntry("5. Study Worktable & Decoy [T]", "Tithe ledger; cedar box trapped with Observer's Eye bead (1d6 psychic)."),
             KeyEntry("6. Cold Brick Hearth [S]", '"Lamp that forgot it was brick": holds Storm Knot & proscribed notebook.'),

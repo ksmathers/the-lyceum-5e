@@ -37,6 +37,8 @@ Read or paraphrase:
 
 To reach the third gallery of the Gnomon Tower after curfew, the party must cross the **Portico of Measures** and pass the lower landing of the spiral stair. Two complications block the way:
 
+The tower's circular rooms, including the unmapped ground-level room, are surrounded by a 15-foot-wide, column-supported portico. On the upper levels its outer edge is open to the courtyard, without a wall or railing. The spiral stair and dumbwaiter flank the south doors and run from the open ground to the galleries. Eudoros's desk stands near the stair outside the ground-level room, beneath the overhang.
+
 ### 1. Lysandros on the Colonnade
 Under the unlit colonnade, the PCs cross paths with **Lysandros of Chalcedon** (Conjuration, 4th level), ostensibly returning late from the scriptorium with an oil lantern.
 
