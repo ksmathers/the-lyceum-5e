@@ -16,6 +16,7 @@ from map_gen import (  # noqa: E402
     CAMPAIGN_DIR,
     CELL_PX,
     MAP_REGISTRY,
+    MapLanguageError,
     AnnotationBadge,
     CircleShape,
     CircularRoom,
@@ -46,6 +47,7 @@ from map_gen import (  # noqa: E402
     build_divided_glass_map,
     build_forbidden_string_map,
     build_sealed_study_map,
+    load_map,
     main,
 )
 
@@ -216,6 +218,164 @@ class CampaignMapGenerationTests(unittest.TestCase):
                 self.assertEqual(main(["--map", "sealed-study", "-o", str(out_file)]), 0)
             self.assertTrue(out_file.exists())
             ET.fromstring(out_file.read_text(encoding="utf-8"))
+
+
+class MapLanguageTests(unittest.TestCase):
+    def test_square_brackets_match_parentheses_with_mixed_nesting(self):
+        source = """
+        ; Brackets in comments are ignored: ] [
+        (define page [Page "BRACKET TEST"])
+        [define canvas (Container 300 300)]
+        [macro ft [x y] [list (* x 4.8) [* y 4.8]]]
+        [place canvas (apply RectRoom [ft 30 40]) :at [ft 10 15]]
+        [each [x text] [list [list 10 "literal [brackets]"]]
+          (place canvas [Label text] :at [list x 20])]
+        [printable-region page "Room" canvas]
+        (place page canvas)
+        page
+        """
+        parentheses = source.replace("[", "(").replace("]", ")").replace(
+            "literal (brackets)", "literal [brackets]"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "brackets.map"
+            path.write_text(source, encoding="utf-8")
+            mixed_svg = load_map(path).to_svg_string()
+            path.write_text(parentheses, encoding="utf-8")
+            self.assertEqual(mixed_svg, load_map(path).to_svg_string())
+            self.assertIn(">literal [brackets]</text>", mixed_svg)
+
+    def test_unmatched_delimiters_report_the_source_line(self):
+        cases = (
+            ('[Page "test")', "mismatched ')'; expected ']'"),
+            ('(Page "test"]', "mismatched ']'; expected ')'"),
+            ('[Page "test"', "unclosed '['"),
+            ("]", "unexpected ']'"),
+            (")", "unexpected ')'"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad-delimiters.map"
+            for source, message in cases:
+                with self.subTest(source=source):
+                    path.write_text("\n" + source, encoding="utf-8")
+                    with self.assertRaises(MapLanguageError) as raised:
+                        load_map(path)
+                    self.assertIn(f"{path}:2:", str(raised.exception))
+                    self.assertIn(message, str(raised.exception))
+
+    def test_apply_spreads_arguments_into_constructors_macros_and_methods_once(self):
+        source = """
+        (define page (Page "APPLY TEST"))
+        (define canvas (Container 300 300))
+        (macro ft (x y) (list (* x (/ CELL_PX 5)) (* y (/ CELL_PX 5))))
+        (macro dimensions ()
+          (place canvas (Label "once"))
+          (ft 30 40))
+        (define room (apply RectRoom (dimensions)))
+        (define position (apply offset (Point 0 0) (ft 10 15)))
+        (place canvas room :at position)
+        (macro caption (text) (Label text))
+        (place canvas (apply caption (list "Room caption")))
+        (place canvas (RectShape 10 10 :outline (apply Outline (list))))
+        (define total (apply + 2 (list 3)))
+        (place canvas (Label (list "Total" "5")) :at (list total 0))
+        (apply printable-region page (list "Room" canvas))
+        (place page canvas)
+        page
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "apply.map"
+            path.write_text(source, encoding="utf-8")
+            page = load_map(path)
+            canvas = page.printable_regions[0].panel
+            room = next(child for child in canvas.children if isinstance(child.element, RectRoom))
+            self.assertAlmostEqual(room.bbox.width, 144)
+            self.assertAlmostEqual(room.bbox.height, 192)
+            self.assertAlmostEqual(room.bbox.x, 48)
+            self.assertAlmostEqual(room.bbox.y, 72)
+            svg = page.to_svg_string()
+            self.assertEqual(svg.count(">once</text>"), 1)
+            self.assertIn(">Room caption</text>", svg)
+
+    def test_macros_repeat_declarative_placements_without_leaking_bindings(self):
+        source = """
+        (define page (Page "MACRO TEST"))
+        (define room (RectRoom 100 100))
+        (define text "outside")
+        (macro make-label (value) (Label value))
+        (macro labels (target text)
+          (each x (list 10 30)
+            (place target (make-label text) :at (list x 20))))
+        (labels room "inside")
+        (place room (Label text) :at (list 50 20))
+        (place room (Label "secret") :at (list 70 20) :dm-only true)
+        (place page room)
+        (printable-region page "Room" room)
+        page
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "map.map"
+            path.write_text(source, encoding="utf-8")
+            page = load_map(path)
+            svg = page.to_svg_string()
+            self.assertEqual(svg.count(">inside</text>"), 2)
+            self.assertEqual(svg.count(">outside</text>"), 1)
+            self.assertEqual(len(page.printable_regions), 1)
+            self.assertIn(">secret</text>", svg)
+            self.assertNotIn(">secret</text>", MiniaturePrintLayout(page).to_html())
+
+    def test_invalid_descriptions_report_source_and_cannot_call_arbitrary_python(self):
+        cases = (
+            ('(Page "unterminated)', "invalid character"),
+            ('(Page "test"', "unclosed"),
+            ("(open \"anything\")", "unknown operation"),
+            ("(Page missing)", "unknown name"),
+            ('(Page "x" :width 1 :width 2)', "duplicate keyword"),
+            ("(macro m (x) x) (m)", "requires 1 arguments"),
+            ("(apply)", "operation name and a final argument list"),
+            ('(apply "RectRoom" (list 10 20))', "operation name"),
+            ("(apply RectRoom 10)", "list as its final argument"),
+            ("(apply RectRoom (list 10))", "RectRoom"),
+            ("(apply open (list))", "unknown callable operation"),
+            ("(apply define (list))", "unknown callable operation"),
+            ("(macro m (x) x) (apply m (list))", "requires 1 arguments"),
+            ("[30 40]", "expected an operation"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bad.map"
+            for source, message in cases:
+                with self.subTest(source=source):
+                    path.write_text(source, encoding="utf-8")
+                    with self.assertRaises(MapLanguageError) as raised:
+                        load_map(path)
+                    self.assertIn(str(path), str(raised.exception))
+                    self.assertIn(message, str(raised.exception))
+
+    def test_cli_renders_a_user_supplied_map_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "custom.map"
+            source = '(define page (Page "CUSTOM")) (define room (RectRoom 48 48)) (printable-region page "Room" room) page'
+            path.write_text(source, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["--file", str(path)]), 0)
+                self.assertEqual(main(["--file", str(path), "--miniatures"]), 0)
+            self.assertEqual(path.read_text(encoding="utf-8"), source)
+            root = ET.parse(path.with_name("custom-map.svg")).getroot()
+            self.assertTrue(root.tag.endswith("svg"))
+            self.assertTrue(path.with_name("custom-map-24mm.pdf").read_bytes().startswith(b"%PDF-"))
+
+    def test_cli_refuses_to_overwrite_a_source_map(self):
+        source = '(Page "CUSTOM")'
+        with tempfile.TemporaryDirectory() as tmp:
+            for suffix, options in ((".svg", []), (".pdf", ["--miniatures"])):
+                with self.subTest(suffix=suffix):
+                    path = Path(tmp) / ("source" + suffix)
+                    path.write_text(source, encoding="utf-8")
+                    errors = io.StringIO()
+                    with contextlib.redirect_stderr(errors):
+                        self.assertEqual(main(["--file", str(path), "-o", str(path), *options]), 1)
+                    self.assertIn("must not overwrite", errors.getvalue())
+                    self.assertEqual(path.read_text(encoding="utf-8"), source)
 
 
 class MiniaturePrintTests(unittest.TestCase):

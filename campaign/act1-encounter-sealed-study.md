@@ -102,6 +102,28 @@ When warmed unseen, the brick softens like warm wax and reshapes into a hollow *
 2. **Anaxagoras's Proscribed Notebook (*On the Unbroken Thread*):** Three wax-coated boxwood leaves proving *False Memory of Matter* and *Observer's Eye* share one formula, plus a margin note: *"If the Council comes for me, unscrew the beeswax plug at the heel of my ash staff."* (Worth **1 spellbook transcription** of any one 1st-level wizard spell of a school represented in the party, plus 25 gp of rare ink if cached outside the walls.)
 3. **Anaxagoras's Walking Staff** (standing in the calibration rack across the room): Unscrewing the waxed heel-plug (**automatic** once the notebook note is read, or **DC 12 Intelligence [Investigation]**) yields the **hollow wool drop-spindle**, the **zig-zag half of Theano's clay sheep-tally**, and the **lambskin rendezvous strip** needed for Act 2!
 
+### DM Note: Phaedra & the Encoded School-Secret Handouts
+
+The party's recovered spell cards represent **Anaxagoras's versions of the eight school secrets** in [Part I of the compendium](./compendium-of-magic.md#part-i-the-eight-secrets-of-the-lyceum). These are the first set of spells, **not the Néas Scholís bridge spells**; deciphering the cards does not grant those later discoveries.
+
+When using the [phonetic Greek handouts](../util/SPELL-CARDS.md), treat their concealed passages as Anaxagoras's deliberate cipher, not ordinary Greek prose. If the players ask Phaedra to translate them with *Comprehend Languages*, reward the sensible approach with a useful distinction rather than the solution: the 2014 SRD spell understands ordinary written language but does **not decode secret messages**. Merely writing ordinary language in an unfamiliar alphabet would not defeat it; the deliberate concealment is what matters here.
+
+Phaedra can examine the writing and attempt the spell. Her recognition of the lettering comes from scholarship, not an automatic cipher-detection property of the spell. Read or paraphrase:
+
+> "Of course. Let me see."
+>
+> She touches the writing and studies it for a moment.
+>
+> "I recognize the letters, but this isn't ordinary language. My spell can understand a stranger's words; it cannot unravel words someone has deliberately disguised. Anaxagoras has left us something to work out."
+
+Let the players investigate before offering more. If they remain stuck, give **one hint at a time**, stopping as soon as they make progress:
+
+1. **Gentle:** "Look for a short group of letters that appears more than once."
+2. **Stronger:** "Are we looking for different words—or a different way of writing familiar ones?"
+3. **Near-Solution:** "Try saying the letters aloud rather than translating them."
+
+Do not have Phaedra read out the concealed spell text or identify unrecovered bridge spells. Apply the language-versus-cipher distinction consistently elsewhere, rather than making translation magic fail whenever it would bypass a puzzle.
+
 ---
 
 ## Scene 4: The Calibration Circle Wakes (Combat)

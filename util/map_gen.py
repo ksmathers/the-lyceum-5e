@@ -4,11 +4,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
+import re
 import shutil
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from functools import partial
 from html import escape
 from pathlib import Path
 from typing import Callable, Generic, Sequence, TypeVar
@@ -2243,430 +2246,315 @@ class TreeCanopy(Container):
 # Top-Level Campaign Map Builders
 # ============================================================================
 
+class MapLanguageError(ValueError):
+    """A map description could not be parsed or evaluated."""
+
+
+class _Symbol(str):
+    line: int
+
+    def __new__(cls, value: str, line: int) -> _Symbol:
+        symbol = super().__new__(cls, value)
+        symbol.line = line
+        return symbol
+
+
+@dataclass(frozen=True)
+class _Form:
+    items: tuple[object, ...]
+    line: int
+
+
+@dataclass(frozen=True)
+class _Literal:
+    value: object
+
+
+@dataclass(frozen=True)
+class _Macro:
+    parameters: tuple[str, ...]
+    body: tuple[object, ...]
+    closure: dict[str, object]
+
+
+_MAP_TOKEN = re.compile(r'\s+|;[^\n]*|[()\[\]]|"(?:\\.|[^"\\])*"|[^\s()\[\];"]+')
+_MAP_NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\Z")
+
+
+def _parse_map(source: str, filename: str) -> tuple[object, ...]:
+    tokens: list[tuple[str, int]] = []
+    line = 1
+    position = 0
+    for match in _MAP_TOKEN.finditer(source):
+        if match.start() != position:
+            raise MapLanguageError(f"{filename}:{line}: invalid character")
+        text = match.group()
+        if not text.isspace() and not text.startswith(";"):
+            tokens.append((text, line))
+        line += text.count("\n")
+        position = match.end()
+    if position != len(source):
+        raise MapLanguageError(f"{filename}:{line}: invalid character")
+
+    def parse(index: int) -> tuple[object, int]:
+        if index >= len(tokens):
+            raise MapLanguageError(f"{filename}:{line}: unexpected end of file")
+        token, token_line = tokens[index]
+        if token in (")", "]"):
+            raise MapLanguageError(f"{filename}:{token_line}: unexpected {token!r}")
+        if token in ("(", "["):
+            closing = ")" if token == "(" else "]"
+            items: list[object] = []
+            index += 1
+            while index < len(tokens) and tokens[index][0] not in (")", "]"):
+                item, index = parse(index)
+                items.append(item)
+            if index == len(tokens):
+                raise MapLanguageError(f"{filename}:{token_line}: unclosed {token!r}")
+            if tokens[index][0] != closing:
+                raise MapLanguageError(
+                    f"{filename}:{tokens[index][1]}: mismatched {tokens[index][0]!r}; "
+                    f"expected {closing!r} for {token!r} opened on line {token_line}"
+                )
+            return _Form(tuple(items), token_line), index + 1
+        if token.startswith('"'):
+            try:
+                return json.loads(token), index + 1
+            except json.JSONDecodeError as exc:
+                raise MapLanguageError(f"{filename}:{token_line}: invalid string: {exc.msg}") from exc
+        if _MAP_NUMBER.fullmatch(token):
+            return (float(token) if any(c in token for c in ".eE") else int(token)), index + 1
+        return _Symbol(token, token_line), index + 1
+
+    forms: list[object] = []
+    index = 0
+    while index < len(tokens):
+        form, index = parse(index)
+        forms.append(form)
+    return tuple(forms)
+
+
+_MAP_OPERATIONS: dict[str, Callable[..., object]] = {
+    "AnnotationBadge": AnnotationBadge, "ArcShape": ArcShape, "BBox": BBox,
+    "CalibrationCircle": CalibrationCircle, "CircleShape": CircleShape,
+    "CircularRoom": CircularRoom, "CompassRose": CompassRose, "CompassScaleBox": CompassScaleBox,
+    "Container": Container, "Door": Door, "EncounterKeyPanel": EncounterKeyPanel, "FontStyle": FontStyle,
+    "Grate": Grate, "HatchFill": HatchFill, "HoistShaft": HoistShaft,
+    "HStack": HStack, "KeyEntry": KeyEntry, "Label": Label, "LineShape": LineShape,
+    "MapPanel": MapPanel, "MarkerTag": MarkerTag, "Outline": Outline, "Page": Page,
+    "Pillar": Pillar, "Point": Point, "PolygonRoom": PolygonRoom, "PolygonShape": PolygonShape,
+    "PolylineShape": PolylineShape, "RectRoom": RectRoom, "RectShape": RectShape,
+    "ScaleBar": ScaleBar, "SpiralStair": SpiralStair, "SquareGrid": SquareGrid, "StippleFill": StippleFill,
+    "StraightStair": StraightStair, "Sundial": Sundial, "SymbolEntry": SymbolEntry,
+    "SymbolsBlock": SymbolsBlock, "Table": Table, "TextFlow": TextFlow, "TitleBar": TitleBar,
+    "TreeCanopy": TreeCanopy, "VStack": VStack, "WaveFill": WaveFill,
+    "fill-none": Fill.none, "fill-shaded": Fill.shaded, "fill-solid": Fill.solid,
+    "outline-none": Outline.none, "label-note": Label.note, "label-region": Label.region,
+    "label-room": Label.room, "octagon": PolygonRoom.octagon,
+    "range": range, "float": float,
+}
+
+_MAP_METHODS: dict[str, tuple[type, str]] = {
+    "place": (Container, "place"),
+    "pt": (Placed, "pt"),
+    "wall-pt": (Placed, "wall_pt"),
+    "local-pt": (Element, "local_pt"),
+    "content-pt": (MapPanel, "content_pt"),
+    "bbox-pt": (BBox, "point"),
+    "offset": (Point, "offset"),
+    "polar": (Point, "polar"),
+    "printable-region": (Page, "add_printable_region"),
+    "main-and-sidebar": (Page, "set_main_and_sidebar"),
+}
+_MAP_FIELDS: dict[str, tuple[type, ...]] = {
+    "element": (Placed,), "bbox": (Placed,), "origin": (LineShape,),
+    "x": (Point, BBox), "y": (Point, BBox),
+    "width": (BBox,), "height": (BBox,),
+    "body-width": (Page,), "body-height": (Page,),
+}
+
+
+def _evaluate_map(forms: tuple[object, ...], filename: str) -> Page:
+    environment: dict[str, object] = {
+        "true": True, "false": False, "none": None,
+        "CELL_PX": CELL_PX, "PAGE_MARGIN_X": PAGE_MARGIN_X,
+        "PANEL_GAP": PANEL_GAP, "SIDEBAR_WIDTH": SIDEBAR_WIDTH,
+    }
+
+    def evaluate(form: object, scope: dict[str, object]) -> object:
+        if isinstance(form, _Literal):
+            return form.value
+        if isinstance(form, _Symbol):
+            if form not in scope:
+                raise MapLanguageError(f"{filename}:{form.line}: unknown name {form!r}")
+            return scope[form]
+        if not isinstance(form, _Form):
+            return form
+        if not form.items or not isinstance(form.items[0], _Symbol):
+            raise MapLanguageError(f"{filename}:{form.line}: expected an operation")
+        name = form.items[0]
+        args = form.items[1:]
+        try:
+            if name == "apply":
+                if len(args) < 2 or not isinstance(args[0], _Symbol):
+                    raise ValueError("apply requires an operation name and a final argument list")
+                target = args[0]
+                if not (
+                    target in _MAP_OPERATIONS or target in _MAP_METHODS or target in _MAP_FIELDS
+                    or target in ("list", "item", "+", "-", "*", "/", "=")
+                    or isinstance(scope.get(target), _Macro)
+                ):
+                    raise ValueError(f"unknown callable operation {target!r}")
+                leading = tuple(_Literal(evaluate(arg, scope)) for arg in args[1:-1])
+                trailing = evaluate(args[-1], scope)
+                if not isinstance(trailing, (tuple, list)):
+                    raise ValueError("apply requires a list as its final argument")
+                call = _Form((target, *leading, *(_Literal(value) for value in trailing)), form.line)
+                return evaluate(call, scope)
+            if name == "define":
+                if len(args) != 2 or not isinstance(args[0], _Symbol):
+                    raise ValueError("define requires a name and a value")
+                scope[args[0]] = evaluate(args[1], scope)
+                return scope[args[0]]
+            if name == "macro":
+                if len(args) < 3 or not isinstance(args[0], _Symbol) or not isinstance(args[1], _Form):
+                    raise ValueError("macro requires a name, parameter list, and body")
+                params: list[str] = []
+                for param in args[1].items:
+                    if not isinstance(param, _Symbol) or param in params:
+                        raise ValueError("macro parameters must be distinct names")
+                    params.append(param)
+                scope[args[0]] = _Macro(tuple(params), args[2:], scope.copy())
+                return None
+            if name == "each":
+                if len(args) < 3:
+                    raise ValueError("each requires bindings, values, and a body")
+                raw_bindings = args[0].items if isinstance(args[0], _Form) else (args[0],)
+                bindings: list[str] = []
+                for binding in raw_bindings:
+                    if not isinstance(binding, _Symbol) or binding in bindings:
+                        raise ValueError("each bindings must be distinct names")
+                    bindings.append(binding)
+                if not bindings:
+                    raise ValueError("each requires at least one binding")
+                values = evaluate(args[1], scope)
+                if not isinstance(values, (tuple, list, range)):
+                    raise ValueError("each requires a list or range")
+                result: object = None
+                for value in values:
+                    iteration = scope.copy()
+                    if len(bindings) == 1:
+                        iteration[bindings[0]] = value
+                    else:
+                        if not isinstance(value, (tuple, list)) or len(value) != len(bindings):
+                            raise ValueError("each value does not match its bindings")
+                        iteration.update(zip(bindings, value))
+                    for child in args[2:]:
+                        result = evaluate(child, iteration)
+                return result
+            if name == "if":
+                if len(args) != 3:
+                    raise ValueError("if requires a condition and two branches")
+                return evaluate(args[1] if evaluate(args[0], scope) else args[2], scope)
+            if name == "list":
+                return tuple(evaluate(arg, scope) for arg in args)
+            if name == "item":
+                if len(args) != 2:
+                    raise ValueError("item requires a sequence and index")
+                sequence = evaluate(args[0], scope)
+                index = evaluate(args[1], scope)
+                if not isinstance(sequence, (tuple, list)) or not isinstance(index, int):
+                    raise ValueError("item requires a list and an integer index")
+                return sequence[index]
+            if name in ("+", "-", "*", "/", "="):
+                if len(args) != 2:
+                    raise ValueError(f"{name} requires two operands")
+                left, right = (evaluate(arg, scope) for arg in args)
+                if name == "=":
+                    return left == right
+                if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
+                    raise ValueError(f"{name} requires numeric operands")
+                if name == "+":
+                    return left + right
+                if name == "-":
+                    return left - right
+                if name == "*":
+                    return left * right
+                return left / right
+            if name in _MAP_FIELDS:
+                if len(args) != 1:
+                    raise ValueError(f"{name} requires one object")
+                obj = evaluate(args[0], scope)
+                if not isinstance(obj, _MAP_FIELDS[name]):
+                    raise ValueError(f"{name} is not available on {type(obj).__name__}")
+                return getattr(obj, name.replace("-", "_"))
+
+            macro = scope.get(name)
+            if isinstance(macro, _Macro):
+                if len(args) != len(macro.parameters):
+                    raise ValueError(f"{name} requires {len(macro.parameters)} arguments")
+                local = macro.closure.copy()
+                local[name] = macro
+                local.update(zip(macro.parameters, (evaluate(arg, scope) for arg in args)))
+                result = None
+                for child in macro.body:
+                    result = evaluate(child, local)
+                return result
+
+            positional: list[object] = []
+            keywords: dict[str, object] = {}
+            index = 0
+            while index < len(args):
+                arg = args[index]
+                if isinstance(arg, _Symbol) and arg.startswith(":"):
+                    key = arg[1:].replace("-", "_")
+                    if not key or key in keywords or index + 1 >= len(args):
+                        raise ValueError(f"invalid or duplicate keyword {arg}")
+                    keywords[key] = evaluate(args[index + 1], scope)
+                    index += 2
+                else:
+                    if keywords:
+                        raise ValueError("positional arguments must precede keywords")
+                    positional.append(evaluate(arg, scope))
+                    index += 1
+            if name in _MAP_METHODS:
+                expected, method = _MAP_METHODS[name]
+                if not positional or not isinstance(positional[0], expected):
+                    raise ValueError(f"{name} requires a {expected.__name__} as its first argument")
+                return getattr(positional[0], method)(*positional[1:], **keywords)
+            operation = _MAP_OPERATIONS.get(name)
+            if operation is None:
+                raise ValueError(f"unknown operation {name!r}")
+            return operation(*positional, **keywords)
+        except MapLanguageError:
+            raise
+        except (TypeError, ValueError, IndexError, KeyError, ZeroDivisionError) as exc:
+            raise MapLanguageError(f"{filename}:{form.line}: {name}: {exc}") from exc
+
+    result: object = None
+    for form in forms:
+        result = evaluate(form, environment)
+    if not isinstance(result, Page):
+        raise MapLanguageError(f"{filename}: the final expression must be a Page")
+    return result
+
+
+def load_map(path: Path) -> Page:
+    """Load a declarative map description from a UTF-8 file."""
+    return _evaluate_map(_parse_map(path.read_text(encoding="utf-8"), str(path)), str(path))
+
+
 
 def build_sealed_study_map() -> Page:
-    """DM Map 1: The Sealed Study & Gnomon Tower (two-floor cutaway layout)."""
-    panel_width = 432.0
-    page_width = 2 * PAGE_MARGIN_X + 2 * panel_width + 12.0 + 24.0 + PANEL_GAP + SIDEBAR_WIDTH
-    page = Page("DM MAP 1: THE SEALED STUDY & GNOMON TOWER", subtitle="DM ONLY • ACT 1", width=page_width)
-    map_width = page.body_width - SIDEBAR_WIDTH - PANEL_GAP
-
-    frame = MapPanel(
-        map_width,
-        page.body_height,
-        fill=HatchFill(density=0.33, color="#d0d0d0", angle=45.0),
-        outline=Outline(width=2.0),
-    )
-
-    cutaway_h = page.body_height - 24.0
-    floor1 = MapPanel(panel_width, cutaway_h, title="GROUND: OPEN COLONNADE & STAIR", grid=SquareGrid(), outline=Outline(width=1.5))
-    gallery3 = MapPanel(panel_width, cutaway_h, title="3RD GALLERY: ANAXAGORAS'S STUDY", grid=SquareGrid(), outline=Outline(width=1.5))
-    frame.place(HStack([floor1, gallery3], gap=12.0, padding=12.0), at="nw", anchor="nw")
-
-    center = Point(panel_width / 2.0, 252.0)
-    study_radius = 134.0
-    outer_radius = study_radius + 3 * CELL_PX  # 15 ft of gallery
-    access_radius = study_radius + 1.5 * CELL_PX
-    hoist_position = center.polar(access_radius, 125.0)
-    stair_position = center.polar(access_radius, 55.0)
-
-    # The dashed circle is the overhanging floor above, not a ground-level wall.
-    floor1.place(CircleShape(outer_radius, fill=Fill.none(), outline=Outline(width=1.5, dash=(6, 4))), at=center, anchor="center")
-    floor1.place(Label.room("DASHED: PORTICO ABOVE", size=8.0), at=(center.x, 35.0), anchor="center")
-    ground_room = floor1.place(CircularRoom(study_radius, grid=None, wall=Outline(width=4.5)), at=center, anchor="center")
-    ground_room.element.place(Label.room("INTERIOR NOT MAPPED"), at="center", anchor="center")
-    floor1.place(Door(36.0, thickness=8.0, orientation="h", kind="standard"), at=ground_room.pt("s"), anchor="center")
-    for angle in range(15, 360, 30):
-        floor1.place(Pillar(12.0), at=center.polar(outer_radius - 8.0, angle), anchor="center")
-
-    hoist_in = floor1.place(HoistShaft(32.0), at=hoist_position, anchor="center")
-    floor1.place(Label.room("HOIST"), at=hoist_in.pt("s", dy=11.0), anchor="n")
-    floor1.place(AnnotationBadge(3), at=hoist_in.pt("n", dy=-14.0), anchor="center")
-
-    floor1.place(SpiralStair(30.0, direction="up"), at=stair_position, anchor="center")
-    floor1.place(Label.room("STAIR UP"), at=(375.0, 437.0), anchor="center")
-
-    desk = floor1.place(Table(48.0, 22.0, chairs=("s",)), at=(365.0, 315.0), anchor="center")
-    desk.element.place(Label("DESK", font=FontStyle(size=8.5)), at="center", anchor="center")
-    clepsydra = floor1.place(CircleShape(11.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.8)), at=desk.pt("n", dy=-8.0), anchor="s")
-    floor1.place(CircleShape(6.0, fill=Fill.none(), outline=Outline(width=1.0, dash=(2, 2))), at=clepsydra.pt("center"), anchor="center")
-    floor1.place(Label("CLOCK", font=FontStyle(size=8.0)), at=clepsydra.pt("n", dy=-5.0), anchor="s")
-    floor1.place(AnnotationBadge(2), at=desk.pt("s", dy=35.0), anchor="center")
-
-    bench = floor1.place(Table(52.0, 16.0, outline=Outline(width=1.5)), at=(96.0, 132.0), anchor="center")
-    floor1.place(Label("BENCH", font=FontStyle(size=8.5)), at=bench.pt("s", dy=11.0), anchor="n")
-    lantern = floor1.place(CircleShape(5.0, outline=Outline(width=1.5)), at=bench.pt("e", dx=14.0), anchor="center")
-    floor1.place(CircleShape(1.5, fill=Fill.solid("#000000"), outline=Outline.none()), at=lantern.pt("center"), anchor="center")
-    floor1.place(AnnotationBadge(1), at=bench.pt("n", dy=-16.0), anchor="center")
-    floor1.place(Label.region("OPEN GROUND / COURTYARD"), at=(center.x, 470.0), anchor="center")
-
-    # The thin outer circle marks an unguarded floor edge, not a wall.
-    gallery3.place(CircularRoom(outer_radius, wall=Outline(width=1.2)), at=center, anchor="center")
-    study = gallery3.place(CircularRoom(study_radius, wall=Outline(width=4.5)), at=center, anchor="center")
-    for angle in range(15, 360, 30):
-        gallery3.place(Pillar(12.0), at=center.polar(outer_radius - 8.0, angle), anchor="center")
-
-    # Casement windows along N, W, E curved walls
-    gallery3.place(Door(32.0, thickness=8.0, orientation="h", kind="casement"), at=study.wall_pt(-90.0), anchor="center")
-    gallery3.place(Door(32.0, thickness=8.0, orientation="v", kind="casement"), at=study.wall_pt(180.0), anchor="center")
-    gallery3.place(Door(32.0, thickness=8.0, orientation="v", kind="casement"), at=study.wall_pt(0.0), anchor="center")
-
-    # Area 4: Warded Oak Door & Leaking Corner Seam
-    ward_door = gallery3.place(Door(36.0, thickness=8.0, orientation="h", kind="warded"), at=study.pt("s"), anchor="center")
-    leak_pt = ward_door.pt("sw", dx=-2.0, dy=0.0)
-    gallery3.place(CircleShape(4.0, outline=Outline(width=1.5)), at=leak_pt, anchor="center", dm_only=True)
-    callout = LineShape((0.0, 0.0), (0.0, 38.0), outline=Outline(width=1.2, dash=(2, 2)))
-    gallery3.place(callout, at=leak_pt.offset(0.0, -42.0), anchor="nw", dm_only=True)
-    gallery3.place(Label.room("CORNER LEAK [T]", size=8.0), at=(center.x - 10.0, center.y + 78.0), anchor="center", dm_only=True)
-    gallery3.place(AnnotationBadge(4), at=ward_door.pt("s", dx=26.0, dy=20.0), anchor="center")
-
-    hoist_out = gallery3.place(HoistShaft(32.0), at=hoist_position, anchor="center")
-    gallery3.place(Label.room("HOIST EXIT"), at=hoist_out.pt("s", dy=11.0), anchor="n")
-    gallery3.place(SpiralStair(30.0, direction="down"), at=stair_position, anchor="center")
-    gallery3.place(Label.room("STAIR DOWN"), at=(375.0, 437.0), anchor="center")
-    gallery3.place(Label.room("15 FT PORTICO - OPEN EDGE / NO RAIL", size=8.0), at=(center.x, 470.0), anchor="center")
-
-    # Area 6: Brick Hearth & Disguised Lamp Brick [S]
-    hearth = study.element.place(Table(56.0, 24.0, fill=Fill.shaded(0.14), outline=Outline(width=2.0), rotation=-38.0), at=(60.0, 52.0), anchor="center")
-    hearth.element.place(RectShape(36.0, 14.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.2)), at="center", anchor="center", dm_only=True)
-    study.element.place(MarkerTag("S"), at=hearth.pt("w", dx=4.0, dy=14.0), anchor="center")
-    study.element.place(Label.room("HEARTH", align="start"), at=hearth.pt("e", dx=8.0), anchor="w")
-    study.element.place(AnnotationBadge(6), at=hearth.pt("se", dx=-4.0, dy=16.0), anchor="center")
-
-    # Scroll-Racks along SE curved wall
-    scrolls = study.element.place(Table(56.0, 14.0, fill=Fill.shaded(0.09), outline=Outline(width=1.5), rotation=-42.0), at=(222.0, 200.0), anchor="center")
-    for sx in (14.0, 28.0, 42.0):
-        scrolls.element.place(LineShape((0.0, 0.0), (0.0, 14.0), outline=Outline(width=1.0)), at=(sx, 0.0), anchor="nw")
-    study.element.place(Label("SCROLLS", font=FontStyle(size=8.0)), at=scrolls.pt("s", dx=-24.0, dy=20.0), anchor="n")
-
-    # Area 5: Study Worktable & Decoy Psychic Box [T]
-    worktable = study.element.place(Table(64.0, 30.0, chairs=("s",)), at=(34.0, 150.0), anchor="nw")
-    worktable.element.place(RectShape(13.0, 11.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.4)), at="ne", anchor="ne", dx=-5.0, dy=5.0)
-    worktable.element.place(Label("TABLE", font=FontStyle(size=8.0)), at="w", anchor="w", dx=24.0)
-    study.element.place(MarkerTag("T"), at=worktable.pt("w", dx=-12.0), anchor="center")
-    study.element.place(AnnotationBadge(5), at=worktable.pt("s", dy=30.0), anchor="center")
-
-    # Area 7: Walking Staff Rack, Copper Tripwire & Calibration Circle
-    rack = study.element.place(Table(42.0, 12.0, fill=Fill.shaded(0.14)), at=(156.0, 14.0), anchor="nw")
-    study.element.place(Label.room("STAFF RACK", align="end", size=8.0), at=rack.pt("w", dx=-6.0), anchor="e")
-    calib = study.element.place(CalibrationCircle(44.0), at=(190.0, 104.0), anchor="center")
-    tripwire = LineShape(rack.pt("s"), calib.pt("n"), outline=Outline(width=1.2, dash=(2, 2)))
-    study.element.place(tripwire, at=tripwire.origin, anchor="nw", dm_only=True)
-    study.element.place(Label("CHALK RING", font=FontStyle(size=8.0)), at=calib.pt("s", dy=9.0), anchor="n")
-    study.element.place(AnnotationBadge(7), at=calib.pt("center", dy=-12.0), anchor="center")
-
-    # Compass & Scale along bottom of 3rd Gallery cutaway
-    gallery3.place(CompassScaleBox(framed=False, width=220.0, height=40.0), at="sw", anchor="sw", dx=20.0, dy=-2.0)
-
-    # Tile the two floors separately for miniature battlemaps so each floor lays down independently
-    page.add_printable_region("Gnomon Tower — Ground", floor1, BBox(0.0, 36.0, panel_width, 456.0))
-    page.add_printable_region("Gnomon Tower — 3rd Gallery", gallery3, BBox(0.0, 36.0, panel_width, 456.0))
-
-    # ---- Right Sidebar: Encounter Key & Symbols ----
-    sidebar = EncounterKeyPanel(
-        entries=[
-            KeyEntry("1. Portico of Measures", "Open colonnade; Lysandros offers scullery hoist password."),
-            KeyEntry("2. Water-Clock", "Eudoros at desk on open ground beneath the portico, beside the spiral stair."),
-            KeyEntry("3. Scullery Dumbwaiter", "Hoist across the door from stair, from ground to third gallery."),
-            KeyEntry("4. Leaking Corner-Ward [T]", "Chalk Void-Knot & Alarm seal. Bleeds safely at acute lower-left jamb seam."),
-            KeyEntry("5. Study Worktable & Decoy [T]", "Tithe ledger; cedar box trapped with Observer's Eye bead (1d6 psychic)."),
-            KeyEntry("6. Cold Brick Hearth [S]", '"Lamp that forgot it was brick": holds Storm Knot & proscribed notebook.'),
-            KeyEntry("7. Calibration Circle & Staff", "Ash walking staff (Act 2 clues in heel) wired to 2 Bronze Rods & Steam Mephit."),
-        ],
-        symbols=[
-            SymbolEntry(MarkerTag("S", size=15.0), "Secret cache / hidden compartment"),
-            SymbolEntry(MarkerTag("T", size=15.0), "Magical ward, glyph, or tripwire"),
-            SymbolEntry(LineShape((0, 0), (16, 0), outline=Outline(width=1.8, dash=(4, 2))), "Chalk ward / calibration ring"),
-            SymbolEntry(Pillar(13.0, shape="circle"), "Stone column / brazier / water-clock"),
-        ],
-        height=page.body_height,
-    )
-
-    page.set_main_and_sidebar(frame, sidebar)
-    return page
+    return load_map(ROOT / "maps" / "sealed-study.map")
 
 
 def build_forbidden_string_map() -> Page:
-    """DM Map 2: The Cistern of the Forbidden String (subterranean vault & flooded basin)."""
-    page = Page("DM MAP 2: THE CISTERN OF THE FORBIDDEN STRING", subtitle="DM ONLY • ACT 1")
-    map_width = page.body_width - SIDEBAR_WIDTH - PANEL_GAP
-
-    canvas = MapPanel(
-        map_width,
-        page.body_height,
-        fill=HatchFill(density=0.33, color="#cccccc", angle=45.0),
-        outline=Outline(width=2.0),
-    )
-
-    # Area 1: Bathhouse Hypocaust Stair & Drain Tunnel
-    tunnel = canvas.place(RectRoom(120.0, 72.0, wall=Outline(width=3.5)), at=(24.0, 224.0), anchor="nw")
-    tunnel.element.place(StraightStair(48.0, 48.0, direction="w", step_pitch=8.0, outline=Outline(width=1.8)), at="w", anchor="w")
-    tunnel.element.place(RectShape(72.0, 10.0, fill=Fill.shaded(0.14), outline=Outline(color="#555555", width=1.0)), at="e", anchor="e")
-    tunnel.element.place(AnnotationBadge(1), at=(76.0, 36.0), anchor="center")
-    canvas.place(Label.room("TO BATHHOUSE"), at=tunnel.pt("nw", dx=24.0, dy=-8.0), anchor="s")
-
-    # Area 2: Whispering Arch, Dry Parley Alcove & Catacomb Drain
-    alcove = canvas.place(RectRoom(96.0, 240.0, wall=Outline(width=3.5)), at=tunnel.pt("e", dy=-36.0), anchor="w")
-    canvas.place(Door(56.0, orientation="v", kind="dashed_arch"), at=tunnel.pt("e"), anchor="center")
-    canvas.place(Label.note("Harp Mark", align="end"), at=tunnel.pt("ne", dx=-8.0, dy=-8.0), anchor="e")
-
-    drain = canvas.place(RectRoom(40.0, 72.0, wall=Outline(width=3.0)), at=alcove.pt("n"), anchor="s")
-    canvas.place(Door(32.0, orientation="h", kind="open"), at=alcove.pt("n"), anchor="center")
-    drain.element.place(Door(40.0, orientation="h", kind="portcullis"), at="center", anchor="center", dy=10.0)
-    canvas.place(Label.room("CATACOMB DRAIN"), at=drain.pt("n", dy=-8.0), anchor="s")
-
-    alcove.element.place(Table(18.0, 44.0, outline=Outline(width=1.5)), at="nw", anchor="nw", dx=8.0, dy=24.0)
-    alcove.element.place(AnnotationBadge(2), at="n", anchor="center", dy=48.0)
-
-    # Area 3: The Old Cistern Basin (Flooded 2 ft Deep)
-    cistern = canvas.place(
-        RectRoom(264.0, 408.0, fill=WaveFill(), grid=SquareGrid(), wall=Outline(width=4.0)),
-        at=alcove.pt("e", dy=36.0),
-        anchor="w",
-    )
-    # Area 4: Cracked Pentagonal Boundary-Stone & Runoff Plume (layered beneath stone pillars & causeway)
-    gap_x = 120.0
-    plume = PolygonShape(
-        [(6, 0), (54, 0), (60, 236), (0, 236)],
-        fill=StippleFill(density=0.30, color="#444444"),
-        outline=Outline(width=1.4, dash=(5, 3)),
-    )
-    plume_placed = cistern.element.place(plume, at=(gap_x, 0.0), anchor="n")
-
-    causeway_w = cistern.element.place(RectRoom(96.0, 48.0, wall=Outline(width=2.2)), at="w", anchor="w")
-    causeway_e = cistern.element.place(RectRoom(120.0, 48.0, wall=Outline(width=2.2)), at="e", anchor="e")
-    canvas.place(Door(48.0, orientation="v", kind="open"), at=cistern.pt("w"), anchor="center")
-
-    # Broken rubble edges framing the 10-ft (48 px) submerged causeway gap
-    rubble_w = PolylineShape([(0, 0), (5, 12), (-2, 24), (4, 36), (0, 48)], outline=Outline(width=2.0))
-    rubble_e = PolylineShape([(5, 0), (0, 12), (7, 24), (1, 36), (5, 48)], outline=Outline(width=2.0))
-    cistern.element.place(rubble_w, at=causeway_w.pt("ne", dx=-2.0), anchor="nw")
-    cistern.element.place(rubble_e, at=causeway_e.pt("nw", dx=-5.0), anchor="nw")
-    causeway_w.element.place(AnnotationBadge(3), at="center", anchor="center")
-
-    # Six square limestone vault pillars (3 north, 3 south)
-    for px in (48.0, 132.0, 216.0):
-        cistern.element.place(Pillar(24.0, shape="square", outline=Outline(width=2.2)), at=(px, 72.0), anchor="center")
-        cistern.element.place(Pillar(24.0, shape="square", outline=Outline(width=2.2)), at=(px, 336.0), anchor="center")
-
-    ward_stone = PolygonShape([(6, 0), (34, 0), (40, 18), (20, 30), (0, 18)], fill=Fill.solid("#ffffff"), outline=Outline(width=2.5))
-    stone_placed = canvas.place(ward_stone, at=cistern.pt("nw", dx=gap_x, dy=-10.0), anchor="n")
-    crack = PolylineShape([(4, 0), (0, 12), (7, 19), (4, 30)], outline=Outline(width=1.5))
-    canvas.place(crack, at=stone_placed.pt("n"), anchor="n")
-    canvas.place(MarkerTag("T"), at=stone_placed.pt("e", dx=16.0, dy=6.0), anchor="center")
-    canvas.place(Label.room("CRACKED WARD-STONE"), at=stone_placed.pt("n", dy=-8.0), anchor="s", dm_only=True)
-    cistern.element.place(Label.room("10-FT GAP (RUNOFF)", size=8.0), at=plume_placed.pt("s", dy=12.0), anchor="n", dm_only=True)
-    cistern.element.place(AnnotationBadge(4), at=(gap_x, 132.0), anchor="center")
-
-    # Area 5: Rotten Timber Sump Grate
-    sump = cistern.element.place(Grate(48.0, 48.0), at=causeway_e.pt("s", dx=-12.0, dy=24.0), anchor="n")
-    cistern.element.place(AnnotationBadge(5), at=sump.pt("center"), anchor="center")
-    cistern.element.place(Label.room("SUMP GRATE"), at=sump.pt("s", dy=11.0), anchor="n")
-    cistern.element.place(Label.region("Cistern Basin (2 ft dark water)", align="start"), at="sw", anchor="sw", dx=40.0, dy=-14.0)
-
-    # Area 6: Dry Sluice Platform & Four Organ-Pipes
-    sluice = canvas.place(RectRoom(52.0, 192.0, wall=Outline(width=3.0)), at=cistern.pt("e"), anchor="w")
-    canvas.place(Door(48.0, orientation="v", kind="open", wall_mask_width=4.0), at=cistern.pt("e"), anchor="center")
-    # 10-ft steam trap radius arc facing west from vault door
-    steam_arc = ArcShape(48.0, start_deg=-90.0, end_deg=90.0, clockwise=False, outline=Outline(width=1.2, dash=(3, 3)))
-    sluice.element.place(steam_arc, at="e", anchor="center", dm_only=True)
-    sluice.element.place(MarkerTag("T"), at="sw", anchor="sw", dx=6.0, dy=-10.0)
-    for py, metal in ((24.0, "Pb"), (46.0, "Sn"), (146.0, "Cu"), (168.0, "Bz")):
-        pipe = sluice.element.place(Pillar(14.0, shape="circle", fill=Fill.shaded(0.14), outline=Outline(width=1.8)), at=(44.0, py), anchor="center")
-        sluice.element.place(Label.room(metal, align="end", size=8.0), at=pipe.pt("w", dx=-5.0), anchor="e")
-    sluice.element.place(AnnotationBadge(6), at="center", anchor="center", dx=-4.0)
-
-    # Area 7: Lead-Lined Dry Vault
-    vault = canvas.place(RectRoom(68.0, 96.0, wall=Outline(width=4.0)), at=sluice.pt("e"), anchor="w")
-    canvas.place(Door(32.0, orientation="v", kind="standard", outline=Outline(width=2.0)), at=sluice.pt("e"), anchor="center")
-    plinth = vault.element.place(Table(26.0, 36.0), at="center", anchor="center", dx=7.0)
-    plinth.element.place(RectShape(16.0, 22.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.4)), at="center", anchor="center")
-    vault.element.place(MarkerTag("S"), at="nw", anchor="nw", dx=10.0, dy=6.0)
-    vault.element.place(AnnotationBadge(7), at="se", anchor="center", dx=-18.0, dy=-16.0)
-
-    # Compass & Scale plaque
-    canvas.place(CompassScaleBox(framed=True), at="sw", anchor="sw", dx=20.0, dy=-16.0)
-    page.add_printable_region("The Cistern of the Forbidden String", canvas)
-
-    sidebar = EncounterKeyPanel(
-        entries=[
-            KeyEntry("1. Hypocaust Stair & Drain", "Slick steps from bathhouse boilers; snapped-harp chalk sign on arch."),
-            KeyEntry("2. Whispering Arch Alcove", "Nikias of the Catacombs parleys; lookout holds north portcullis drain."),
-            KeyEntry("3. Submerged Stone Causeway", "10-ft walkway above 2-ft dark water; six square pillars support brick vault."),
-            KeyEntry("4. Cracked Boundary-Stone [T]", "Leaking Void-Knot fills 10-ft gap (1d8 necrotic); bleeding stops Fortitude."),
-            KeyEntry("5. Rotten Sump Pit (Combat)", "1 Runoff Corpse & 1 Cadaver rise; 2 Stirges drop from overhead flues."),
-            KeyEntry("6. Four-Pipe Sluice Lock [T]", "Order: Lead (Pb) → Copper (Cu) → Tin (Sn) → Bronze (Bz). Wrong: steam."),
-            KeyEntry("7. Lead-Lined Dry Vault [S]", "Oak reliquary with bronze funerary pinax, Storm Knot, scrolls & 40 gp."),
-        ],
-        symbols=[
-            SymbolEntry(RectShape(15.0, 15.0, fill=WaveFill(), outline=Outline(width=1.2)), "Knee-deep cistern water (difficult)"),
-            SymbolEntry(RectShape(15.0, 15.0, fill=StippleFill(), outline=Outline(width=1.2, dash=(3, 2))), "Leaking Void-Knot runoff zone [T]"),
-            SymbolEntry(Pillar(15.0, shape="square", outline=Outline(width=1.8)), "Square limestone vault pillar"),
-            SymbolEntry(MarkerTag("S", size=15.0), "Proscribed reliquary cache"),
-        ],
-        height=page.body_height,
-    )
-
-    page.set_main_and_sidebar(canvas, sidebar)
-    return page
+    return load_map(ROOT / "maps" / "forbidden-string.map")
 
 
 def build_divided_glass_map() -> Page:
-    """DM Map 3: Western Roof-Walk & The Owl-Loft (rooftop, bridge & octagonal cupola)."""
-    page = Page("DM MAP 3: WESTERN ROOF-WALK & THE OWL-LOFT", subtitle="DM ONLY • ACT 1")
-    map_width = page.body_width - SIDEBAR_WIDTH - PANEL_GAP
-
-    canvas = MapPanel(
-        map_width,
-        page.body_height,
-        fill=Fill.shaded(0.03),
-        grid=SquareGrid(),
-        outline=Outline(width=2.0),
-    )
-
-    # Western Perimeter Curtain Wall Spine separating Orchard (outside) vs Lyceum (inside)
-    curtain_wall = canvas.place(
-        RectShape(24.0, 532.0, fill=Fill.shaded(0.17), outline=Outline(width=2.5)),
-        at=(168.0, 8.0),
-        anchor="nw",
-    )
-    canvas.place(
-        Label.region("Western Orchard", "(Outside Walls • 30 ft Below)"),
-        at=(84.0, 32.0),
-        anchor="n",
-    )
-
-    # Area 1: Colonnade of the Seven Sundials (SE, Ground) — aligned to 24px tactical grid
-    colonnade = canvas.place(RectRoom(312.0, 168.0, wall=Outline(width=2.5)), at=(288.0, 360.0), anchor="nw")
-    for cx in (24.0, 80.0, 136.0, 192.0):
-        colonnade.element.place(Pillar(14.0, shape="circle"), at=(cx, 18.0), anchor="center")
-
-    dial_1 = colonnade.element.place(Sundial(10.0), at=(52.0, 76.0), anchor="center")
-    dial_2 = colonnade.element.place(Sundial(10.0), at=(52.0, 118.0), anchor="center")
-    colonnade.element.place(Label("SUNDIALS", font=FontStyle(size=8.0)), at=dial_2.pt("s", dy=10.0), anchor="n")
-
-    wine_table = colonnade.element.place(Table(76.0, 28.0), at=(128.0, 62.0), anchor="nw")
-    wine_table.element.place(CircleShape(5.0, outline=Outline(width=1.4)), at="w", anchor="center", dx=16.0)
-    wine_table.element.place(CircleShape(5.0, outline=Outline(width=1.4)), at="e", anchor="center", dx=-18.0)
-    colonnade.element.place(Label.room("WINE TABLE"), at=wine_table.pt("s", dy=11.0), anchor="n")
-    colonnade.element.place(AnnotationBadge(1), at=wine_table.pt("n", dy=-22.0), anchor="center")
-
-    cypress = colonnade.element.place(TreeCanopy(14.0), at=(268.0, 102.0), anchor="center")
-    colonnade.element.place(Label("CYPRESS", font=FontStyle(size=8.0)), at=cypress.pt("s", dy=10.0), anchor="n")
-    colonnade.element.place(
-        Label("COLONNADE OF THE SEVEN SUNDIALS (GROUND)", font=FontStyle(size=9.0, weight="bold", letter_spacing=0.5)),
-        at="s",
-        anchor="s",
-        dy=-10.0,
-    )
-
-    # Area 2: Observatory Parapet Walk (NE, Upper) — 24px grid aligned
-    parapet = canvas.place(RectRoom(144.0, 168.0, wall=Outline(width=3.0)), at=(456.0, 120.0), anchor="nw")
-    for mx in (8.0, 46.0, 84.0, 120.0):
-        canvas.place(RectShape(20.0, 8.0, fill=Fill.solid("#000000"), outline=Outline.none()), at=parapet.pt("nw", dx=mx, dy=-6.0), anchor="nw")
-    parapet.element.place(Label.room("LEAKING MERLON"), at="n", anchor="n", dy=22.0, dm_only=True)
-    parapet.element.place(Label.room("OBSERVATORY WALK"), at="s", anchor="s", dy=-12.0)
-    parapet.element.place(AnnotationBadge(2), at="center", anchor="center", dy=-14.0)
-
-    # Locked Roof-Latch Stair spanning exactly between Area 1 (y=360) and Area 2 (y=288)
-    roof_stair = canvas.place(
-        StraightStair(48.0, 72.0, direction="n", gate_bar=True, outline=Outline(width=2.2)),
-        at=parapet.pt("se", dx=-12.0),
-        anchor="ne",
-    )
-    canvas.place(Label.room("LOCKED GATE", size=8.0), at=roof_stair.pt("s", dy=14.0), anchor="n")
-    canvas.place(Label.note("Ivy Climb (DC 11)"), at=roof_stair.pt("sw", dx=-44.0, dy=-8.0), anchor="center", dm_only=True)
-
-    # Area 3: The Hush-Gallery Bridge (30 ft = 6 squares = 144 px)
-    bridge = canvas.place(RectRoom(144.0, 48.0, wall=Outline(width=3.0)), at=parapet.pt("w", dy=0.0), anchor="e")
-    canvas.place(Door(40.0, orientation="v", kind="open", wall_mask_width=4.0), at=parapet.pt("w"), anchor="center")
-    for bx in range(18, 132, 22):
-        bridge.element.place(CircleShape(3.0, fill=Fill.solid("#000000"), outline=Outline.none()), at=(float(bx), 7.0), anchor="center")
-        bridge.element.place(CircleShape(3.0, fill=Fill.solid("#000000"), outline=Outline.none()), at=(float(bx), 41.0), anchor="center")
-    canvas.place(MarkerTag("T"), at=bridge.pt("n", dy=-14.0), anchor="center")
-    canvas.place(Label.room("HUSH-GALLERY (30 FT)"), at=bridge.pt("s", dy=13.0), anchor="n")
-    bridge.element.place(AnnotationBadge(3), at="center", anchor="center")
-
-    # Area 4: Octagonal Owl-Loft Cupola (6x6 squares = 144x144, crowning the Curtain Wall)
-    cupola = canvas.place(PolygonRoom.octagon(144.0, chamfer=42.0, wall=Outline(width=4.0)), at=bridge.pt("w"), anchor="e")
-    canvas.place(Door(38.0, orientation="v", kind="open"), at=bridge.pt("w"), anchor="center")
-    canvas.place(Door(32.0, orientation="h", kind="standard"), at=cupola.pt("s"), anchor="center")
-    casement_w = canvas.place(Door(32.0, thickness=6.0, orientation="v", kind="casement"), at=cupola.pt("w"), anchor="center")
-
-    # Central Limestone Pedestal & Divided-Glass Astrolabe [S]
-    pedestal = cupola.element.place(Table(36.0, 36.0, fill=Fill.shaded(0.14), outline=Outline(width=2.0)), at="center", anchor="center")
-    pedestal.element.place(CircleShape(11.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.8)), at="center", anchor="center")
-    pedestal.element.place(LineShape((0, 0), (16, 16), outline=Outline(width=1.5)), at="center", anchor="center")
-    cupola.element.place(MarkerTag("S"), at=pedestal.pt("ne", dx=12.0, dy=-2.0), anchor="center")
-    cupola.element.place(AnnotationBadge(4), at=(42.0, 30.0), anchor="center")
-
-    # Three Mirror Sightlines radiating from the Astrolabe (DM puzzle solution)
-    sight_outline = Outline(width=1.3, dash=(4, 3))
-    astro_center = cupola.pt("center")
-    for start_off, end_off, text, align, lbl_off in (
-        ((8.0, -8.0), (62.0, -102.0), "NE: HARBOR (Bronze)", "start", (6.0, -6.0)),
-        ((-10.0, -8.0), (-92.0, -98.0), "NW: HIGH FOLD (Silver)", "end", (-4.0, -6.0)),
-        ((10.0, 12.0), (38.0, 108.0), "S: BLACK FEN (Inked)", "start", (4.0, 12.0)),
-    ):
-        p_start = astro_center.offset(*start_off)
-        p_end = astro_center.offset(*end_off)
-        ray = LineShape(p_start, p_end, outline=sight_outline, arrow_end=True)
-        canvas.place(ray, at=ray.origin, anchor="nw", dm_only=True)
-        lbl_anchor = "w" if align == "start" else ("e" if align == "end" else "center")
-        canvas.place(Label.room(text, align=align, size=8.0), at=p_end.offset(*lbl_off), anchor=lbl_anchor, dm_only=True)
-
-    # Area 5: Hay-Pulley Beam & Orchard Drop Zone (30 ft below in Western Orchard)
-    pulley_beam = LineShape((48.0, 0.0), (0.0, 0.0), outline=Outline(width=3.5))
-    beam_placed = canvas.place(pulley_beam, at=casement_w.pt("w"), anchor="e")
-    canvas.place(CircleShape(5.0, outline=Outline(width=1.8)), at=beam_placed.pt("w"), anchor="center")
-    drop_zone = canvas.place(
-        RectShape(52.0, 48.0, fill=Fill.solid("#ffffff"), outline=Outline(width=1.8, dash=(4, 2))),
-        at=beam_placed.pt("w", dx=-44.0),
-        anchor="center",
-        dm_only=True,
-    )
-    canvas.place(AnnotationBadge(5), at=drop_zone.pt("center"), anchor="center")
-    canvas.place(Label.room("DROP ZONE", "(Orestes Below)"), at=drop_zone.pt("s", dy=11.0), anchor="n", dm_only=True)
-
-    # Area 6: Exterior Postern Stair hugging the West Curtain Wall
-    postern_landing = canvas.place(
-        RectShape(96.0, 32.0, fill=Fill.solid("#ffffff"), outline=Outline(width=2.5)),
-        at=cupola.pt("s", dx=-24.0),
-        anchor="n",
-    )
-    postern_stair = canvas.place(
-        StraightStair(32.0, 144.0, direction="n", step_pitch=16.0, outline=Outline(width=2.5)),
-        at=(curtain_wall.bbox.x, postern_landing.bbox.y + postern_landing.bbox.height),
-        anchor="ne",
-    )
-    canvas.place(AnnotationBadge(6), at=postern_landing.pt("w", dx=16.0), anchor="center")
-    canvas.place(Label.room("POSTERN STAIR", align="end"), at=postern_stair.pt("w", dx=-8.0, dy=-4.0), anchor="e")
-    canvas.place(Label("(Ares Approach)", font=FontStyle(size=8.0), align="end"), at=postern_stair.pt("w", dx=-8.0, dy=8.0), anchor="e", dm_only=True)
-
-    # Compass & Scale plaque
-    canvas.place(CompassScaleBox(framed=True), at="sw", anchor="sw", dx=14.0, dy=-16.0)
-    page.add_printable_region("Western Roof-Walk & The Owl-Loft", canvas)
-
-    sidebar = EncounterKeyPanel(
-        entries=[
-            KeyEntry("1. Colonnade of Seven Sundials", "Clerk Euphranor at wine-table holds brass roof-key & student wax tablet."),
-            KeyEntry("2. Observatory Parapet Walk", "Durnas Ironcord inspects leaking north merlon; warns of 4th-beat step."),
-            KeyEntry("3. The Hush-Gallery Bridge [T]", "Wind-harps & inked glass beads; step on 4th beat or take 1d6 psychic."),
-            KeyEntry("4. Octagonal Owl-Loft [S]", "Align Bronze (NE), Inked (S), and Silver (NW) mirrors to open plinth."),
-            KeyEntry("5. Hay-Pulley & Orchard Drop", "30-ft drop over western wall to cache Exile Chest with Orestes below."),
-            KeyEntry("6. Exterior Postern Stair", "Ares Shrine-Agent (Chime javelin, 4-rd alarm) & 2 Red-Cloak Press-Men climb."),
-        ],
-        symbols=[
-            SymbolEntry(RectShape(15.0, 15.0, fill=Fill.shaded(0.17), outline=Outline(width=1.8)), "Lyceum western perimeter wall"),
-            SymbolEntry(LineShape((0, 0), (16, 0), outline=Outline(width=1.4, dash=(4, 2)), arrow_end=True), "Astrolabe mirror sightline"),
-            SymbolEntry(MarkerTag("T", size=15.0), "Psychic chime-ward hazard"),
-            SymbolEntry(MarkerTag("S", size=15.0), "Hidden plinth drawer & Exile Chest"),
-        ],
-        height=page.body_height,
-    )
-
-    page.set_main_and_sidebar(canvas, sidebar)
-    return page
+    return load_map(ROOT / "maps" / "divided-glass.map")
 
 
 MAP_REGISTRY: dict[str, tuple[Path, Callable[[], Page]]] = {
@@ -2683,6 +2571,7 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--list", action="store_true", help="List available map names and default paths.")
     group.add_argument("--map", action="append", choices=sorted(MAP_REGISTRY), help="Generate one or more named maps.")
     group.add_argument("--all", action="store_true", help="Generate all registered campaign maps (default when no flags given).")
+    group.add_argument("--file", type=Path, help="Generate a map from a declarative map file.")
     parser.add_argument(
         "--miniatures",
         action="store_true",
@@ -2716,7 +2605,7 @@ def main(argv: list[str] | None = None) -> int:
         help="US Letter orientation for miniature tiles (default: auto minimizes sheet count).",
     )
     parser.add_argument("--browser", help="Path to a Chromium or Chrome executable for PDF output.")
-    parser.add_argument("--output", "-o", type=Path, help="Custom output file (with single --map) or output directory.")
+    parser.add_argument("--output", "-o", type=Path, help="Custom output file (with one map) or output directory.")
     args = parser.parse_args(argv)
 
     if args.list:
@@ -2728,23 +2617,30 @@ def main(argv: list[str] | None = None) -> int:
     scale_mm = args.scale_mm if args.scale_mm is not None else DEFAULT_MINIATURE_SCALE_MM
     expected_ext = ".pdf" if miniature_mode else ".svg"
 
-    selected = args.map if args.map else list(MAP_REGISTRY)
+    map_file: Path | None = args.file
+    if map_file is not None:
+        selected: list[tuple[str, Path, Callable[[], Page]]] = [
+            (map_file.stem, map_file.with_name(f"{map_file.stem}-map.svg"), partial(load_map, map_file))
+        ]
+    else:
+        selected = [(name, *MAP_REGISTRY[name]) for name in (args.map if args.map else MAP_REGISTRY)]
     if args.output and len(selected) > 1 and args.output.suffix.lower() in (".svg", ".pdf"):
         parser.error("--output must be a directory when generating multiple maps.")
 
     try:
-        for name in selected:
-            default_path, builder = MAP_REGISTRY[name]
+        for name, default_path, builder in selected:
             page = builder()
             if miniature_mode:
                 scale_tag = f"{_fmt(scale_mm)}mm"
                 pdf_name = f"{default_path.stem}-{scale_tag}.pdf"
                 if args.output is None:
-                    target = HANDOUTS_DIR / pdf_name
+                    target = (map_file.parent if map_file is not None else HANDOUTS_DIR) / pdf_name
                 elif args.output.suffix.lower() == ".pdf" and len(selected) == 1:
                     target = args.output
                 else:
                     target = args.output / pdf_name
+                if map_file is not None and target.resolve() == map_file.resolve():
+                    raise ValueError("Output must not overwrite the source map.")
                 layout = MiniaturePrintLayout(
                     page,
                     scale_mm=scale_mm,
@@ -2761,6 +2657,8 @@ def main(argv: list[str] | None = None) -> int:
                     target = args.output
                 else:
                     target = args.output / default_path.name
+                if map_file is not None and target.resolve() == map_file.resolve():
+                    raise ValueError("Output must not overwrite the source map.")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(page.to_svg_string(), encoding="utf-8")
                 print(f"Wrote {name} -> {target}")

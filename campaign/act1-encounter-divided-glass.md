@@ -35,6 +35,24 @@ Read or paraphrase:
 
 To reach the abandoned Owl-Loft before moonrise, the party needs two things from the evening gathering in the **Colonnade of the Seven Sundials**: the **brass roof-latch key** on Clerk Euphranor's belt (or another route onto the tiles) and safe passage past **Durnas Ironcord**, who has been assigned by Master Kleandros to inspect the western wall-wards before curfew.
 
+### DM Note: Why Seven Sundials?
+
+The colonnade houses a teaching collection: **seven demonstrations of the same Sun measured differently**, rather than seven identical clocks. Anaxagoras used them to show that apparent disagreement between instruments need not mean one is lying.
+
+1. **Horizontal Dial:** The everyday courtyard timekeeper.
+2. **South-Facing Vertical Dial:** A wall-mounted demonstration of a different receiving surface.
+3. **East-Facing Dial:** Used for morning observations.
+4. **West-Facing Dial:** Used for afternoon observations.
+5. **Bowl-Shaped Dial:** Traces the Sun's daily arc across a curved surface.
+6. **Seasonal Dial:** Marks the shadow tracks at the solstices and equinoxes.
+7. **Experimental Dial:** Students adjust and calibrate it against the others.
+
+**Does the time change with the seasons?** The shadow's length and path change as the Sun rises higher or lower in the sky. A properly designed dial still indicates local solar time; a poorly aligned or simply marked one can develop seasonal errors. Some instruments mark **seasonal hours**, dividing daylight into twelve portions: these hours are longer in summer and shorter in winter, rather than fixed sixty-minute intervals.
+
+For the DM, solar time also differs from uniform clock time because the interval between successive solar noons varies through the year. A sundial can run roughly **16 minutes ahead or 14 minutes behind local mean solar time**, depending on the date—the *equation of time*. This is distinct from seasonal hours and from errors in the dial's construction.
+
+These are teaching details, not an additional required puzzle. At this evening gathering, the east-facing dial is already in shadow; as sunset passes, none can directly tell the time without sunlight. If players investigate the instruments, use their differing designs to reinforce the encounter's theme of perspective without revealing the three-mirror solution.
+
 ### 1. Delaying or Lifting from Clerk Euphranor
 **Euphranor** (human Conjuration clerk, **Insight +2, Perception +1**) is drinking resinated wine with two sycophantic scribes while checking a wax tablet folded inside his gold Conjurer's sash.
 
@@ -113,6 +131,22 @@ If the party kept watch at the casement, they spot the climbers early and can se
 * **2 Red-Cloak Press-Men** — use the SRD **Bandit** stat block (*Medium humanoid, lawful neutral*):
   * **AC** 12 (leather armor), **HP** 11 (2d8 + 2) each, **Speed** 30 ft.
   * **Actions:** *Short Spear / Scimitar* (+3 to hit, 4 [1d6 + 1] piercing/slashing damage) or *Sling* (+3 to hit, range 30/120 ft., 3 [1d4 + 1] bludgeoning damage; carries weighted capture-nets/cords to take live conduits for Drakon!).
+
+#### Optional Foes for Four 2nd-Level Wizards
+
+Use these **instead of**, not in addition to, the foes above if the party has already completed another Act 1 encounter. These custom variants increase endurance without adding attackers or multiattack; retain the same encounter rewards. Use the original foes for a badly depleted party or one still without working teaching foci.
+
+* **1 Veteran Shrine-Agent of Ares** — *Medium humanoid, lawful evil*; use the Acolyte's other statistics:
+  * **AC** 13 (studded leather / bronze pectorals), **HP** 22 (5d8), **Speed** 30 ft.
+  * **Spellcasting:** Wisdom +2, spell save **DC 12**, spell attack **+4**. Cantrips: *sacred flame*, *thaumaturgy*. 1st level (**3 slots remaining**): *bless*, *command*, *sanctuary*. No 2nd-level spells.
+  * **Bell-Hung Javelin:** Retain the original **4-round alarm clock** and **once-per-fight reaction** forcing a **DC 12 Constitution save** when a PC within 30 feet casts a concentration spell. The bells can still be stolen, disarmed, or muffled.
+  * **Action — Bronze Javelin:** *Melee or Ranged Weapon Attack:* +2 to hit, reach 5 ft. or range 30/120 ft., one target. *Hit:* 3 (1d6) piercing damage.
+* **2 Seasoned Red-Cloak Press-Men** — *Medium humanoid, lawful neutral*; use the Bandit's other statistics:
+  * **AC** 12 (leather armor), **HP** 16 (3d8 + 3) each, **Speed** 30 ft.
+  * **Action — Short Spear / Scimitar:** *Melee Weapon Attack:* +3 to hit, reach 5 ft., one target. *Hit:* 4 (1d6 + 1) piercing/slashing damage.
+  * **Action — Sling:** *Ranged Weapon Attack:* +3 to hit, range 30/120 ft., one target. *Hit:* 3 (1d4 + 1) bludgeoning damage. Retain their capture-cords; do not give them additional attacks.
+
+**Pacing:** A 1st-level *Sleep* averages 22.5 HP: it can put one uninjured Press-Man to sleep, but needs **32 HP** to catch both. Wounding them first still rewards teamwork. Keep the narrow stair, opportunities to silence the bells, and the Shrine-Agent's retreat at **4 HP or fewer** or when both Press-Men are incapacitated. The party need not kill every foe to win.
 
 ### Tactics & Pacing for 1st-Level Mages
 * **Why This Fight Is Dangerous:** Three humanoids with ranged attacks (+3 to hit for 3–4 damage) and *Command* / concentration-disruption can quickly overwhelm four 6-HP wizards caught in the open, while the **4-round bell clock** pressures the party to neutralize the Bell-Hung Javelin before night-wardens hear it!

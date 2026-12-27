@@ -1,0 +1,329 @@
+; Declarative Lyceum map. See README for the map language.
+
+(define panel_width 432.0)
+
+(define
+  page_width
+  (+ (+ (+ (+ (+ (* 2 PAGE_MARGIN_X) (* 2 panel_width)) 12.0) 24.0) PANEL_GAP) SIDEBAR_WIDTH))
+
+(define page (Page "DM MAP 1: THE SEALED STUDY & GNOMON TOWER" :subtitle "DM ONLY • ACT 1" :width page_width))
+
+(define map_width (- (- (body-width page) SIDEBAR_WIDTH) PANEL_GAP))
+
+(define
+  frame
+  (MapPanel
+    map_width
+    (body-height page)
+    :fill (HatchFill :density 0.33 :color "#d0d0d0" :angle 45.0)
+    :outline (Outline :width 2.0)))
+
+(define cutaway_h (- (body-height page) 24.0))
+
+(define
+  floor1
+  (MapPanel
+    panel_width
+    cutaway_h
+    :title "GROUND: OPEN COLONNADE & STAIR"
+    :grid (SquareGrid)
+    :outline (Outline :width 1.5)))
+
+(define
+  gallery3
+  (MapPanel
+    panel_width
+    cutaway_h
+    :title "3RD GALLERY: ANAXAGORAS'S STUDY"
+    :grid (SquareGrid)
+    :outline (Outline :width 1.5)))
+
+(place frame (HStack (list floor1 gallery3) :gap 12.0 :padding 12.0) :at "nw" :anchor "nw")
+
+(define center (Point (/ panel_width 2.0) 252.0))
+
+(define study_radius 134.0)
+
+(define outer_radius (+ study_radius (* 3 CELL_PX)))
+
+(define access_radius (+ study_radius (* 1.5 CELL_PX)))
+
+(define hoist_position (polar center access_radius 125.0))
+
+(define stair_position (polar center access_radius 55.0))
+
+; Matching support columns on each level.
+(macro colonnade (target center radius)
+  (each angle (range 15 360 30)
+    (place target (Pillar 12.0) :at (polar center (- radius 8.0) angle) :anchor "center")))
+
+; Ground level: dashed overhead edge, enclosed room, and open colonnade.
+(place
+  floor1
+  (CircleShape outer_radius :fill (fill-none) :outline (Outline :width 1.5 :dash (list 6 4)))
+  :at center
+  :anchor "center")
+
+(place floor1 (label-room "DASHED: PORTICO ABOVE" :size 8.0) :at (list (x center) 35.0) :anchor "center")
+
+(define
+  ground_room
+  (place floor1 (CircularRoom study_radius :grid none :wall (Outline :width 4.5)) :at center :anchor "center"))
+
+(place (element ground_room) (label-room "INTERIOR NOT MAPPED") :at "center" :anchor "center")
+
+(place
+  floor1
+  (Door 36.0 :thickness 8.0 :orientation "h" :kind "standard")
+  :at (pt ground_room "s")
+  :anchor "center")
+
+(colonnade floor1 center outer_radius)
+
+(define hoist_in (place floor1 (HoistShaft 32.0) :at hoist_position :anchor "center"))
+
+(place floor1 (label-room "HOIST") :at (pt hoist_in "s" :dy 11.0) :anchor "n")
+
+(place floor1 (AnnotationBadge 3) :at (pt hoist_in "n" :dy -14.0) :anchor "center")
+
+(place floor1 (SpiralStair 30.0 :direction "up") :at stair_position :anchor "center")
+
+(place floor1 (label-room "STAIR UP") :at (list 375.0 437.0) :anchor "center")
+
+(define desk (place floor1 (Table 48.0 22.0 :chairs (list "s")) :at (list 365.0 315.0) :anchor "center"))
+
+(place (element desk) (Label "DESK" :font (FontStyle :size 8.5)) :at "center" :anchor "center")
+
+(define
+  clepsydra
+  (place
+    floor1
+    (CircleShape 11.0 :fill (fill-solid "#ffffff") :outline (Outline :width 1.8))
+    :at (pt desk "n" :dy -8.0)
+    :anchor "s"))
+
+(place
+  floor1
+  (CircleShape 6.0 :fill (fill-none) :outline (Outline :width 1.0 :dash (list 2 2)))
+  :at (pt clepsydra "center")
+  :anchor "center")
+
+(place floor1 (Label "CLOCK" :font (FontStyle :size 8.0)) :at (pt clepsydra "n" :dy -5.0) :anchor "s")
+
+(place floor1 (AnnotationBadge 2) :at (pt desk "s" :dy 35.0) :anchor "center")
+
+(define
+  bench
+  (place floor1 (Table 52.0 16.0 :outline (Outline :width 1.5)) :at (list 96.0 132.0) :anchor "center"))
+
+(place floor1 (Label "BENCH" :font (FontStyle :size 8.5)) :at (pt bench "s" :dy 11.0) :anchor "n")
+
+(define
+  lantern
+  (place floor1 (CircleShape 5.0 :outline (Outline :width 1.5)) :at (pt bench "e" :dx 14.0) :anchor "center"))
+
+(place
+  floor1
+  (CircleShape 1.5 :fill (fill-solid "#000000") :outline (outline-none))
+  :at (pt lantern "center")
+  :anchor "center")
+
+(place floor1 (AnnotationBadge 1) :at (pt bench "n" :dy -16.0) :anchor "center")
+
+(place floor1 (label-region "OPEN GROUND / COURTYARD") :at (list (x center) 470.0) :anchor "center")
+
+; Third gallery: open portico around the circular study.
+(place gallery3 (CircularRoom outer_radius :wall (Outline :width 1.2)) :at center :anchor "center")
+
+(define
+  study
+  (place gallery3 (CircularRoom study_radius :wall (Outline :width 4.5)) :at center :anchor "center"))
+
+(colonnade gallery3 center outer_radius)
+
+(place
+  gallery3
+  (Door 32.0 :thickness 8.0 :orientation "h" :kind "casement")
+  :at (wall-pt study -90.0)
+  :anchor "center")
+
+(place
+  gallery3
+  (Door 32.0 :thickness 8.0 :orientation "v" :kind "casement")
+  :at (wall-pt study 180.0)
+  :anchor "center")
+
+(place
+  gallery3
+  (Door 32.0 :thickness 8.0 :orientation "v" :kind "casement")
+  :at (wall-pt study 0.0)
+  :anchor "center")
+
+(define
+  ward_door
+  (place
+    gallery3
+    (Door 36.0 :thickness 8.0 :orientation "h" :kind "warded")
+    :at (pt study "s")
+    :anchor "center"))
+
+(define leak_pt (pt ward_door "sw" :dx -2.0 :dy 0.0))
+
+(place gallery3 (CircleShape 4.0 :outline (Outline :width 1.5)) :at leak_pt :anchor "center" :dm-only true)
+
+(define callout (LineShape (list 0.0 0.0) (list 0.0 38.0) :outline (Outline :width 1.2 :dash (list 2 2))))
+
+(place gallery3 callout :at (offset leak_pt 0.0 -42.0) :anchor "nw" :dm-only true)
+
+(place
+  gallery3
+  (label-room "CORNER LEAK [T]" :size 8.0)
+  :at (list (- (x center) 10.0) (+ (y center) 78.0))
+  :anchor "center"
+  :dm-only true)
+
+(place gallery3 (AnnotationBadge 4) :at (pt ward_door "s" :dx 26.0 :dy 20.0) :anchor "center")
+
+(define hoist_out (place gallery3 (HoistShaft 32.0) :at hoist_position :anchor "center"))
+
+(place gallery3 (label-room "HOIST EXIT") :at (pt hoist_out "s" :dy 11.0) :anchor "n")
+
+(place gallery3 (SpiralStair 30.0 :direction "down") :at stair_position :anchor "center")
+
+(place gallery3 (label-room "STAIR DOWN") :at (list 375.0 437.0) :anchor "center")
+
+(place
+  gallery3
+  (label-room "15 FT PORTICO - OPEN EDGE / NO RAIL" :size 8.0)
+  :at (list (x center) 470.0)
+  :anchor "center")
+
+(define
+  hearth
+  (place
+    (element study)
+    (Table 56.0 24.0 :fill (fill-shaded 0.14) :outline (Outline :width 2.0) :rotation -38.0)
+    :at (list 60.0 52.0)
+    :anchor "center"))
+
+(place
+  (element hearth)
+  (RectShape 36.0 14.0 :fill (fill-solid "#ffffff") :outline (Outline :width 1.2))
+  :at "center"
+  :anchor "center"
+  :dm-only true)
+
+(place (element study) (MarkerTag "S") :at (pt hearth "w" :dx 4.0 :dy 14.0) :anchor "center")
+
+(place (element study) (label-room "HEARTH" :align "start") :at (pt hearth "e" :dx 8.0) :anchor "w")
+
+(place (element study) (AnnotationBadge 6) :at (pt hearth "se" :dx -4.0 :dy 16.0) :anchor "center")
+
+(define
+  scrolls
+  (place
+    (element study)
+    (Table 56.0 14.0 :fill (fill-shaded 0.09) :outline (Outline :width 1.5) :rotation -42.0)
+    :at (list 222.0 200.0)
+    :anchor "center"))
+
+(each sx (list 14.0 28.0 42.0)
+  (place
+    (element scrolls)
+    (LineShape (list 0.0 0.0) (list 0.0 14.0) :outline (Outline :width 1.0))
+    :at (list sx 0.0)
+    :anchor "nw"))
+
+(place
+  (element study)
+  (Label "SCROLLS" :font (FontStyle :size 8.0))
+  :at (pt scrolls "s" :dx -24.0 :dy 20.0)
+  :anchor "n")
+
+(define
+  worktable
+  (place (element study) (Table 64.0 30.0 :chairs (list "s")) :at (list 34.0 150.0) :anchor "nw"))
+
+(place
+  (element worktable)
+  (RectShape 13.0 11.0 :fill (fill-solid "#ffffff") :outline (Outline :width 1.4))
+  :at "ne"
+  :anchor "ne"
+  :dx -5.0
+  :dy 5.0)
+
+(place (element worktable) (Label "TABLE" :font (FontStyle :size 8.0)) :at "w" :anchor "w" :dx 24.0)
+
+(place (element study) (MarkerTag "T") :at (pt worktable "w" :dx -12.0) :anchor "center")
+
+(place (element study) (AnnotationBadge 5) :at (pt worktable "s" :dy 30.0) :anchor "center")
+
+(define
+  rack
+  (place (element study) (Table 42.0 12.0 :fill (fill-shaded 0.14)) :at (list 156.0 14.0) :anchor "nw"))
+
+(place
+  (element study)
+  (label-room "STAFF RACK" :align "end" :size 8.0)
+  :at (pt rack "w" :dx -6.0)
+  :anchor "e")
+
+(define calib (place (element study) (CalibrationCircle 44.0) :at (list 190.0 104.0) :anchor "center"))
+
+(define tripwire (LineShape (pt rack "s") (pt calib "n") :outline (Outline :width 1.2 :dash (list 2 2))))
+
+(place (element study) tripwire :at (origin tripwire) :anchor "nw" :dm-only true)
+
+(place
+  (element study)
+  (Label "CHALK RING" :font (FontStyle :size 8.0))
+  :at (pt calib "s" :dy 9.0)
+  :anchor "n")
+
+(place (element study) (AnnotationBadge 7) :at (pt calib "center" :dy -12.0) :anchor "center")
+
+(place
+  gallery3
+  (CompassScaleBox :framed false :width 220.0 :height 40.0)
+  :at "sw"
+  :anchor "sw"
+  :dx 20.0
+  :dy -2.0)
+
+(printable-region page "Gnomon Tower — Ground" floor1 (BBox 0.0 36.0 panel_width 456.0))
+
+(printable-region page "Gnomon Tower — 3rd Gallery" gallery3 (BBox 0.0 36.0 panel_width 456.0))
+
+(define
+  sidebar
+  (EncounterKeyPanel
+    :entries (list
+      (KeyEntry "1. Portico of Measures" "Open colonnade; Lysandros offers scullery hoist password.")
+      (KeyEntry
+        "2. Water-Clock"
+        "Eudoros at desk on open ground beneath the portico, beside the spiral stair.")
+      (KeyEntry "3. Scullery Dumbwaiter" "Hoist across the door from stair, from ground to third gallery.")
+      (KeyEntry
+        "4. Leaking Corner-Ward [T]"
+        "Chalk Void-Knot & Alarm seal. Bleeds safely at acute lower-left jamb seam.")
+      (KeyEntry
+        "5. Study Worktable & Decoy [T]"
+        "Tithe ledger; cedar box trapped with Observer's Eye bead (1d6 psychic).")
+      (KeyEntry
+        "6. Cold Brick Hearth [S]"
+        "\"Lamp that forgot it was brick\": holds Storm Knot & proscribed notebook.")
+      (KeyEntry
+        "7. Calibration Circle & Staff"
+        "Ash walking staff (Act 2 clues in heel) wired to 2 Bronze Rods & Steam Mephit."))
+    :symbols (list
+      (SymbolEntry (MarkerTag "S" :size 15.0) "Secret cache / hidden compartment")
+      (SymbolEntry (MarkerTag "T" :size 15.0) "Magical ward, glyph, or tripwire")
+      (SymbolEntry
+        (LineShape (list 0 0) (list 16 0) :outline (Outline :width 1.8 :dash (list 4 2)))
+        "Chalk ward / calibration ring")
+      (SymbolEntry (Pillar 13.0 :shape "circle") "Stone column / brazier / water-clock"))
+    :height (body-height page)))
+
+(main-and-sidebar page frame sidebar)
+
+page
